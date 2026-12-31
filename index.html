@@ -349,7 +349,7 @@ Ansamblul de pe bulevardul Ștefan cel Mare și Sfânt nr. 3 este completat de e
 <span class="meta-pill">bd. Ștefan cel Mare și Sfânt 3, Chișinău</span>
 <span class="meta-pill">Sculpt. I. Beldii &amp; N. Vlasova (1986)</span>
 <span class="meta-pill">Sala Mare · Sala Mică · UAP RM</span>
-<button type="button" id="btn-export-video" class="sun-bar-btn" title="Exportă prezentarea 3D ca video HD cu narațiune audio (MP4 H.264 / WebM VP9, 30 fps, 4,5 Mbps)">🎬 Export video</button>
+<button type="button" id="btn-export-video" class="sun-bar-btn" title="Exportă prezentarea 3D ca video HD cu narațiune audio (MP4 H.264 + AAC, 30 fps, 4,5 Mbps)">🎬 Export video</button>
 <button type="button" id="btn-sun-toggle" class="sun-bar-btn" title="Deschide panoul de control al soarelui">☀ Soare · <span id="sun-btn-time">13:30</span></button>
 </div>
 </div>
@@ -364,8 +364,8 @@ Ansamblul de pe bulevardul Ștefan cel Mare și Sfânt nr. 3 este completat de e
 <button class="stage-pill" data-stage="0">01 · Amplasament &amp; Ax</button>
 <button class="stage-pill" data-stage="1">02 · Soclu &amp; Scări</button>
 <button class="stage-pill" data-stage="2">03 · Structură &amp; Ferme</button>
-<button class="stage-pill" data-stage="3">04 · Sala Mare &amp; Sala Mică</button>
-<button class="stage-pill" data-stage="4">05 · Piloni Fațetați &amp; Bloc</button>
+<button class="stage-pill" data-stage="3">04 · Piloni Fațetați &amp; Bloc</button>
+<button class="stage-pill" data-stage="4">05 · Sala Mare &amp; Sala Mică</button>
 <button class="stage-pill" data-stage="5">06 · Portal &amp; Bust Brâncuși</button>
 <button class="stage-pill" data-stage="6">07 · Cele 4 Muze</button>
 <button class="stage-pill active" data-stage="7">08 · Esplanadă &amp; Iluminat</button>
@@ -484,21 +484,21 @@ text: 'Scheletul portant combină cadrele din beton armat ale blocului superior 
 },
 {
 id: 3,
-short: '04 · Sala Mare & Sala Mică',
+short: '04 · Piloni Fațetați & Bloc',
 start: 0.38,
 end: 0.52,
 durationSec: 9.0,
-cam: 'salamare',
-text: 'În interior prind contur Sala Mare — cu pardoseala lustruită din gresie cu desen de piatră în nuanțe de gri și bej, grilele albe perimetrale, ferestrele înalte spre bulevard, panourile mobile laterale și șirul central de sculpturi — și Sala Mică dedicată expozițiilor personale.'
+cam: 'skylights',
+text: 'Fațada din calcar alb se desfășoară într-o succesiune sculpturală de piloni înalți cu coronamente în pantă triunghiulară, despărțiți de fante vitrate verticale și portaluri secundare retrase. Tavanul Sălii Mari adăpostește trei șiruri de luminatoare cu câte șase ochiuri de geam, iar în fundal se ridică blocul cu nouă etaje și turnuri cu colțuri teșite la 45 de grade.'
 },
 {
 id: 4,
-short: '05 · Piloni Fațetați & Bloc',
+short: '05 · Sala Mare & Sala Mică',
 start: 0.52,
 end: 0.66,
 durationSec: 9.0,
-cam: 'skylights',
-text: 'Fațada din calcar alb se desfășoară într-o succesiune sculpturală de piloni înalți cu coronamente în pantă triunghiulară, despărțiți de fante vitrate verticale și portaluri secundare retrase. Tavanul Sălii Mari adăpostește trei șiruri de luminatoare cu câte șase ochiuri de geam, iar în fundal se ridică blocul cu nouă etaje și turnuri cu colțuri teșite la 45 de grade.'
+cam: 'salamare',
+text: 'În interior prind contur Sala Mare — cu pardoseala lustruită din gresie cu desen de piatră în nuanțe de gri și bej, grilele albe perimetrale, ferestrele înalte spre bulevard, panourile mobile laterale și șirul central de sculpturi — și Sala Mică dedicată expozițiilor personale.'
 },
 {
 id: 5,
@@ -507,7 +507,7 @@ start: 0.66,
 end: 0.77,
 durationSec: 8.5,
 cam: 'entrance',
-text: 'La intrare, baldachinul unghiular în consolă cu creastă înclinată acoperă ușile albe cu contravântuiri în X. Peretele oblic alăturat poartă friza casetată din bronz cu bustul lui Constantin Brâncuși din 2001, Coloana Infinitului din fier forjat și inscripția instituției.'
+text: 'La intrare, baldachinul unghiular în consolă cu creastă înclinată acoperă ușile albe cu contravântuiri în X. Pe peretele alăturat se profilează sculptura Coloana Infinitului din fier forjat, urmată de friza casetată din bronz, bustul lui Constantin Brâncuși din 2001 și denumirea Centrul Expozițional Constantin Brâncuși, Uniunea Artiștilor Plastici din Republica Moldova.'
 },
 {
 id: 6,
@@ -639,6 +639,14 @@ const structClipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 120);
 const podiumClipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 120);
 const blockClipPlane  = new THREE.Plane(new THREE.Vector3(0, -1, 0), 120);
 const portalClipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 120);
+const canopyClipPlane   = new THREE.Plane(new THREE.Vector3(0, -1, 0), 120);
+const colInfClipPlane   = new THREE.Plane(new THREE.Vector3(0, -1, 0), 120);
+const brancusiClipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 120);
+const winFrameClipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 120);
+const winGlassClipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 120);
+const benchClipPlane    = new THREE.Plane(new THREE.Vector3(0, -1, 0), 120);
+const projectorClipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 120);
+const projectorItems = [];
 const musesClipPlane  = new THREE.Plane(new THREE.Vector3(0, -1, 0), 120);
 const wrapUnrollClipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 120);
 const orbit = {
@@ -703,45 +711,46 @@ const STAGE_CAM_TOURS = [
 { t: 0.72, pos: [18, 15.5, 16],    target: [2, 8.2, 3.5] },
 { t: 1.00, pos: [-8, 18.5, 22],    target: [6, 8.8, 3.5] }
 ],
-// 3: 04 · Sala Mare & Sala Mică
-[
-{ t: 0.00, pos: [-13.5, 3.15, 4.35], target: [10.0, 2.95, 3.8] },
-{ t: 0.34, pos: [-5.5, 2.95, 4.10],  target: [15.0, 3.30, 6.2] },
-{ t: 0.62, pos: [6.5, 3.05, 4.45],   target: [20.5, 3.00, 2.0] },
-{ t: 0.76, pos: [-16.0, 3.15, 3.4],  target: [-28.5, 3.20, -4.0] },
-{ t: 0.88, pos: [-30.0, 3.10, 1.2],  target: [-32.2, 3.60, -14.5] },
-{ t: 1.00, pos: [-34.0, 3.05, -2.5], target: [-32.3, 3.80, -18.5] }
-],
-// 4: 05 · Piloni Fațetați & Bloc
+// 3: 04 · Piloni Fațetați & Bloc
 [
 { t: 0.00, pos: [44, 7.5, 32],     target: [24, 6.8, 16] },
 { t: 0.36, pos: [4, 8.5, 33],      target: [4, 7.8, 15.5] },
 { t: 0.68, pos: [28, 25, 28],      target: [4, 9.5, 2] },
 { t: 1.00, pos: [-36, 26, 34],     target: [-16, 20, -14] }
 ],
-// 5: 06 · Portal & Bust Brâncuși
+// 4: 05 · Sala Mare & Sala Mică
 [
-{ t: 0.00, pos: [-34.5, 5.4, 24.0], target: [-23.5, 4.4, 11.2] },
-{ t: 0.42, pos: [-29.5, 3.8, 19.5], target: [-23.5, 3.5, 11.2] },
-{ t: 0.72, pos: [-34.8, 4.3, 17.5], target: [-27.2, 4.5, 10.6] },
-{ t: 1.00, pos: [-32.2, 4.9, 15.6], target: [-27.2, 4.8, 10.6] }
+{ t: 0.00, pos: [-13.5, 3.15, 4.35], target: [10.0, 2.95, 3.8] },
+{ t: 0.34, pos: [-5.5, 2.95, 4.10],  target: [15.0, 3.30, 6.2] },
+{ t: 0.60, pos: [6.5, 3.05, 4.45],   target: [20.5, 3.00, 2.0] },
+{ t: 0.74, pos: [-17.5, 3.10, 4.08], target: [-28.0, 3.10, 4.08] },
+{ t: 0.86, pos: [-29.2, 3.10, 4.20], target: [-32.2, 3.40, -12.0] },
+{ t: 1.00, pos: [-33.8, 3.05, -2.5], target: [-32.3, 3.80, -18.5] }
 ],
-// 6: 07 · Cele 4 Muze (Sculptură -> Pictură -> Grafică -> Ceramică)
+// 5: 06 · Portal & Bust Brâncuși (cadru amplu care cuprinde întreaga Coloană a Infinitului până sus, bustul și denumirea)
 [
-{ t: 0.00, pos: [-6.75, 5.2, 31.0], target: [-6.75, 5.6, 18.15] },
-{ t: 0.25, pos: [-5.2, 4.8, 25.8],  target: [-6.75, 5.6, 18.15] },
-{ t: 0.48, pos: [17.8, 4.8, 25.8],  target: [16.45, 5.6, 18.15] },
-{ t: 0.70, pos: [39.2, 4.8, 25.8],  target: [40.05, 5.6, 18.15] },
-{ t: 0.82, pos: [-26.0, 9.5, 34.0], target: [-28.0, 5.5, 4.0] },
-{ t: 0.92, pos: [-52.5, 5.8, 3.0],  target: [-41.52, 5.6, -7.5] },
+{ t: 0.00, pos: [-33.5, 5.6, 23.5], target: [-23.5, 5.0, 11.2] },
+{ t: 0.34, pos: [-30.5, 4.4, 20.5], target: [-23.5, 4.8, 11.2] },
+{ t: 0.42, pos: [-34.5, 5.2, 22.8], target: [-28.8, 6.0, 8.5] },
+{ t: 0.72, pos: [-31.8, 5.6, 23.2], target: [-28.5, 6.0, 8.5] },
+{ t: 1.00, pos: [-29.6, 5.7, 22.6], target: [-28.2, 5.9, 8.5] }
+],
+// 6: 07 · Cele 4 Muze (camera stă nemișcată până apare complet și lent prima statuie, apoi parcurge celelalte Muze)
+[
+{ t: 0.00, pos: [-5.8, 5.1, 25.8],  target: [-6.75, 5.6, 18.15] },
+{ t: 0.52, pos: [-5.8, 5.1, 25.8],  target: [-6.75, 5.6, 18.15] },
+{ t: 0.68, pos: [17.4, 5.0, 25.8],  target: [16.45, 5.6, 18.15] },
+{ t: 0.81, pos: [39.2, 5.0, 25.8],  target: [40.05, 5.6, 18.15] },
+{ t: 0.88, pos: [-26.0, 9.5, 34.0], target: [-28.0, 5.5, 4.0] },
+{ t: 0.94, pos: [-52.5, 5.8, 3.0],  target: [-41.52, 5.6, -7.5] },
 { t: 1.00, pos: [-49.5, 5.0, -6.5], target: [-41.52, 5.6, -7.5] }
 ],
-// 7: 08 · Esplanadă & Iluminat
+// 7: 08 · Esplanadă & Iluminat (încadrare finală joasă și amplă orientată spre cer pentru a cuprinde clădirea și toate artificiile)
 [
 { t: 0.00, pos: [28, 3.4, 34.5],    target: [2, 3.6, 17.5] },
 { t: 0.38, pos: [-16, 4.5, 34.0],   target: [-22, 4.5, 13.0] },
-{ t: 0.72, pos: [-44, 16.5, 42.0],  target: [-6, 7.5, 2.0] },
-{ t: 1.00, pos: [-56, 28.0, 52.0],  target: [-4, 9.0, -4.0] }
+{ t: 0.72, pos: [-44, 13.5, 46.0],  target: [-4, 12.5, 2.0] },
+{ t: 1.00, pos: [-48, 13.5, 62.0],  target: [2, 23.5, -6.0] }
 ]
 ];
 const _tourPosVec = new THREE.Vector3();
@@ -750,7 +759,7 @@ const _tourOffVec = new THREE.Vector3();
 function applyStageCameraTour(stageIdx, u, immediate) {
 const tour = STAGE_CAM_TOURS[stageIdx];
 if (!tour || !tour.length) return;
-if (stageIdx === 3) window.changeShow?.('salamare');
+if (stageIdx === 4) window.changeShow?.('salamare');
 const uc = Math.max(0, Math.min(1, u));
 let k0 = tour[0], k1 = tour[tour.length - 1];
 for (let i = 0; i < tour.length - 1; i++) {
@@ -1495,16 +1504,18 @@ const lineAccent = new THREE.LineBasicMaterial({ color: 0xf2be6b, transparent: t
 const lineCyan   = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78 });
 const lineDim    = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.52 });
 const podiumOutline = new THREE.Line(new THREE.BufferGeometry().setFromPoints([
-new THREE.Vector3(-37.0, 0.16, -24.0),
-new THREE.Vector3(-37.0, 0.16,   7.5),
-new THREE.Vector3(-28.5, 0.16,  14.2),
-new THREE.Vector3(-18.0, 0.16,  12.4),
-new THREE.Vector3( 42.0, 0.16,  12.4),
-new THREE.Vector3( 42.0, 0.16,  -5.5),
-new THREE.Vector3(-12.5, 0.16,  -5.5),
-new THREE.Vector3(-25.0, 0.16, -24.0),
-new THREE.Vector3(-37.0, 0.16, -24.0)
-]), lineAccent);
+[-37.0, -24.0], [-37.0, 2.82], [-31.5, 8.0], [-21.6, 8.0],
+[-21.6, 13.69], [-17.33, 13.69], [-17.33, 14.67],
+[-17.10, 14.67], [-17.10, 14.85], [-14.70, 16.85], [-14.35, 16.45], [-13.90, 16.45], [-11.513, 14.67],
+[-8.675, 14.67], [-8.675, 17.65], [-4.825, 17.65], [-4.825, 14.67],
+[-1.687, 14.67], [0.70, 16.45], [1.15, 16.45], [1.50, 16.85], [3.90, 14.85], [3.90, 14.67],
+[5.80, 14.67], [5.80, 14.85], [8.20, 16.85], [8.55, 16.45], [9.00, 16.45], [11.387, 14.67],
+[14.525, 14.67], [14.525, 17.65], [18.375, 17.65], [18.375, 14.67],
+[21.713, 14.67], [24.10, 16.45], [24.55, 16.45], [24.90, 16.85], [27.30, 14.85], [27.30, 14.67],
+[29.20, 14.67], [29.20, 14.85], [31.60, 16.85], [31.95, 16.45], [32.40, 16.45], [34.787, 14.67],
+[38.125, 14.67], [38.125, 17.65], [41.975, 17.65], [41.975, 14.67],
+[43.0, 14.67], [43.0, -5.75], [-24.2, -5.75], [-24.2, -24.0], [-37.0, -24.0]
+].map(([x, z]) => new THREE.Vector3(x, 0.16, z))), lineAccent);
 const blockOutline = new THREE.Line(new THREE.BufferGeometry().setFromPoints([
 new THREE.Vector3(-25.0, 0.16, -46.0),
 new THREE.Vector3(-12.0, 0.16, -46.0),
@@ -1754,6 +1765,7 @@ const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.34, divDoorH, dzOff === 0 ? 
 jamb.position.set(divX, PLINTH_H + divDoorH * 0.5, divDoorZ + dzOff);
 gVestibuleDivider.add(jamb);
 });
+const salaMareDoorLeaves = [];
 [-0.68, 0.68].forEach(leafOff => {
 const leafGlass = new THREE.Mesh(new THREE.BoxGeometry(0.08, divDoorH - 0.24, 1.24), matDoorGlass);
 leafGlass.position.set(divX, PLINTH_H + divDoorH * 0.5, divDoorZ + leafOff);
@@ -1762,17 +1774,18 @@ gVestibuleDivider.add(leafGlass);
 const hdl = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.36, 0.04), matWhiteFrame);
 hdl.position.set(divX, PLINTH_H + 1.25, divDoorZ + (leafOff < 0 ? -0.14 : 0.14));
 gVestibuleDivider.add(hdl);
+salaMareDoorLeaves.push({ leaf: leafGlass, handle: hdl, side: leafOff < 0 ? -1 : 1 });
 });
 registerCuttable(gVestibuleDivider, divX, 4.5);
 gSalaMare.add(gVestibuleDivider);
 const gVestibuleDividerL = new THREE.Group();
 const divLX = -24.2;
-const divLDoorW = 1.90, divLDoorH = 3.15, divLDoorZ = 2.80;
-const divLBack = new THREE.Mesh(new THREE.BoxGeometry(0.28, divH, 6.85), matGalleryWhite);
-divLBack.position.set(divLX, PLINTH_H + divH * 0.5, -1.575);
+const divLDoorW = 1.90, divLDoorH = 3.15, divLDoorZ = 4.08;
+const divLBack = new THREE.Mesh(new THREE.BoxGeometry(0.28, divH, 8.13), matGalleryWhite);
+divLBack.position.set(divLX, PLINTH_H + divH * 0.5, -0.935);
 divLBack.castShadow = true; divLBack.receiveShadow = true;
-const divLFront = new THREE.Mesh(new THREE.BoxGeometry(0.28, divH, 3.85), matGalleryWhite);
-divLFront.position.set(divLX, PLINTH_H + divH * 0.5, 5.675);
+const divLFront = new THREE.Mesh(new THREE.BoxGeometry(0.28, divH, 2.57), matGalleryWhite);
+divLFront.position.set(divLX, PLINTH_H + divH * 0.5, 6.315);
 divLFront.castShadow = true; divLFront.receiveShadow = true;
 const divLTop = new THREE.Mesh(new THREE.BoxGeometry(0.28, divH - divLDoorH, divLDoorW), matGalleryWhite);
 divLTop.position.set(divLX, PLINTH_H + divLDoorH + (divH - divLDoorH) * 0.5, divLDoorZ);
@@ -2045,6 +2058,7 @@ pierG.add(arm);
 const museProj = createFloodlightFixture();
 museProj.position.set(0.0, hFront - 0.42, pD + 1.45);
 pierG.add(museProj);
+projectorItems.push(arm, museProj);
 registerCuttable(pierG, mx, 13.4);
 return pierG;
 }
@@ -2601,6 +2615,7 @@ gPosterWall.add(spArm);
 const posterProj = createFloodlightFixture();
 posterProj.position.set(lx, PLINTH_H + PODIUM_H + 1.32, 1.45);
 gPosterWall.add(posterProj);
+projectorItems.push(spArm, posterProj);
 });
 gPortalStage.add(gPosterWall);
 const gBrancusiWall = new THREE.Group();
@@ -3446,9 +3461,12 @@ back.castShadow = true;
 bg.add(seat, back);
 return bg;
 }
-gSiteStage.add(createParkBench( 0.0, 25.2, 0));
-gSiteStage.add(createParkBench(12.0, 25.2, 0));
-gSiteStage.add(createParkBench(24.0, 25.2, 0));
+const benchList = [
+createParkBench( 0.0, 25.2, Math.PI),
+createParkBench(12.0, 25.2, Math.PI),
+createParkBench(24.0, 25.2, Math.PI)
+];
+benchList.forEach(b => gSiteStage.add(b));
 const boulevard = new THREE.Mesh(new THREE.BoxGeometry(132, 0.12, 16), matAsphalt);
 boulevard.position.set(-4, -0.22, 43.0);
 boulevard.receiveShadow = true;
@@ -3551,30 +3569,28 @@ structClipPlane.constant = gStructStage.visible
 ? ((t2 >= 0.995) ? 120.0 : (0.5 + easeOutCubic(t2) * 32.0))
 : 0.0;
 const t3 = stageLocal(p, 3);
-gInteriorStage.visible = (t3 > 0.001) && (state.viewMode !== 'structure');
-if (gInteriorStage.visible) {
-const sSM = easeOutCubic(clamp01(t3 / 0.65));
-gSalaMare.visible = (sSM > 0.001);
-gSalaMare.scale.set(1, Math.max(0.001, sSM), 1);
-const sMic = easeOutCubic(clamp01((t3 - 0.35) / 0.65));
-gSalaMica.visible = (sMic > 0.001);
-gSalaMica.scale.set(1, Math.max(0.001, sMic), 1);
-}
-const t4 = stageLocal(p, 4);
-gEnvelopeStage.visible = (t4 > 0.001) && (state.viewMode !== 'structure');
+gEnvelopeStage.visible = (t3 > 0.001) && (state.viewMode !== 'structure');
 if (gEnvelopeStage.visible) {
-const tPod = clamp01(t4 / 0.58);
-const tBlk = clamp01((t4 - 0.35) / 0.65);
-podiumClipPlane.constant = (tPod >= 0.995) ? 120.0 : (PLINTH_H + easeOutCubic(tPod) * 11.2);
-blockClipPlane.constant  = (tBlk <= 0.001) ? 0.0   : ((tBlk >= 0.995) ? 120.0 : (PLINTH_H + easeOutCubic(tBlk) * 32.5));
-const tMon = clamp01((t4 - 0.58) / 0.22);
+const tPod = clamp01(t3 / 0.42);
+const tWinF = clamp01((t3 - 0.34) / 0.22);
+const tWinG = clamp01((t3 - 0.50) / 0.22);
+const tBlk = clamp01((t3 - 0.35) / 0.65);
+podiumClipPlane.constant   = (tPod >= 0.995)  ? 120.0 : (PLINTH_H + easeOutCubic(tPod) * 11.2);
+winFrameClipPlane.constant = (tWinF <= 0.001) ? 0.0   : ((tWinF >= 0.995) ? 120.0 : (PLINTH_H + easeOutCubic(tWinF) * 11.2));
+winGlassClipPlane.constant = (tWinG <= 0.001) ? 0.0   : ((tWinG >= 0.995) ? 120.0 : (PLINTH_H + easeOutCubic(tWinG) * 11.2));
+const tProj = clamp01((t3 - 0.72) / 0.22);
+const showProj = (tProj > 0.001) && (state.viewMode !== 'structure');
+projectorItems.forEach(pi => { pi.visible = showProj; });
+projectorClipPlane.constant = showProj ? ((tProj >= 0.995) ? 120.0 : (PLINTH_H + 5.5 + easeOutCubic(tProj) * 6.2)) : 0.0;
+blockClipPlane.constant    = (tBlk <= 0.001)  ? 0.0   : ((tBlk >= 0.995)  ? 120.0 : (PLINTH_H + easeOutCubic(tBlk) * 32.5));
+const tMon = clamp01((t3 - 0.58) / 0.22);
 gSkylightMonitors.visible = (tMon > 0.001);
 if (gSkylightMonitors.visible) {
 const sMon = Math.max(0.01, easeOutCubic(tMon));
 gSkylightMonitors.scale.set(1, sMon, 1);
 gSkylightMonitors.position.y = (PLINTH_H + PODIUM_H) * (1 - sMon);
 }
-const tGlz = clamp01((t4 - 0.80) / 0.18);
+const tGlz = clamp01((t3 - 0.80) / 0.18);
 gSkylightGlazing.visible = (tGlz > 0.001);
 if (gSkylightGlazing.visible) {
 const sGlz = Math.max(0.01, easeOutCubic(tGlz));
@@ -3582,20 +3598,69 @@ gSkylightGlazing.scale.set(1, sGlz, 1);
 gSkylightGlazing.position.y = (PLINTH_H + PODIUM_H + 0.28) * (1 - sGlz);
 }
 } else {
-podiumClipPlane.constant = 0.0;
-blockClipPlane.constant  = 0.0;
+podiumClipPlane.constant   = 0.0;
+winFrameClipPlane.constant = 0.0;
+winGlassClipPlane.constant  = 0.0;
+projectorClipPlane.constant = 0.0;
+projectorItems.forEach(pi => { pi.visible = false; });
+blockClipPlane.constant     = 0.0;
 gSkylightMonitors.visible = false;
 gSkylightGlazing.visible  = false;
 }
+const t4 = stageLocal(p, 4);
+gInteriorStage.visible = (t4 > 0.001) && (state.viewMode !== 'structure');
+if (gInteriorStage.visible) {
+const sSM = easeOutCubic(clamp01(t4 / 0.65));
+gSalaMare.visible = (sSM > 0.001);
+gSalaMare.scale.set(1, Math.max(0.001, sSM), 1);
+const sMic = easeOutCubic(clamp01((t4 - 0.35) / 0.65));
+gSalaMica.visible = (sMic > 0.001);
+gSalaMica.scale.set(1, Math.max(0.001, sMic), 1);
+}
+// Swing Sala Mare double door open before camera exits (t4: 0.56..0.66), then Sala Mica door before camera enters (t4: 0.68..0.76)
+const openSM = (t4 > 0.56 && t4 < 0.94)
+? Math.min(easeOutCubic(clamp01((t4 - 0.56) / 0.10)), 1 - easeOutCubic(clamp01((t4 - 0.84) / 0.10)))
+: 0;
+if (window.__smDoorPivots) {
+window.__smDoorPivots.forEach(d => { d.pivot.rotation.y = d.side * openSM * 1.55; });
+}
+const openMic = (t4 > 0.68 && t4 < 0.98)
+? Math.min(easeOutCubic(clamp01((t4 - 0.68) / 0.08)), 1 - easeOutCubic(clamp01((t4 - 0.90) / 0.08)))
+: 0;
+if (window.__smicaDoorPivot) {
+window.__smicaDoorPivot.rotation.y = -openMic * 1.55;
+}
 const t5 = stageLocal(p, 5);
-gPortalStage.visible = (t5 > 0.001) && (state.viewMode !== 'structure');
+// Entrance walls & doors grow together with all other walls in Stage 3 (t3)
+gPortalStage.visible = (t3 > 0.001) && (state.viewMode !== 'structure');
+const tPodWall = clamp01(t3 / 0.58);
 portalClipPlane.constant = gPortalStage.visible
-? ((t5 >= 0.995) ? 120.0 : (PLINTH_H + easeOutCubic(t5) * 10.5))
+? ((tPodWall >= 0.995) ? 120.0 : (PLINTH_H + easeOutCubic(tPodWall) * 11.2))
+: 0.0;
+// Canopy appears together with the walls in Stage 3 (no separate reveal in Stage 5)
+canopyMesh.visible = gPortalStage.visible;
+soffitMesh.visible = gPortalStage.visible;
+canCap.visible     = gPortalStage.visible;
+// Stage 5 sequential bottom-to-top reveal: 1) Endless Column -> 2) Brancusi Bust, Frieze & Institutional Sign
+const tCol5 = clamp01((t5 - 0.28) / 0.34);
+const showCol5 = (tCol5 > 0.001) && (state.viewMode !== 'structure');
+colInfGroup.visible = showCol5;
+colInfClipPlane.constant = showCol5
+? ((tCol5 >= 0.995) ? 120.0 : (PLINTH_H + 1.95 + easeOutCubic(tCol5) * 5.85))
+: 0.0;
+const tBust5 = clamp01((t5 - 0.62) / 0.34);
+const showBust5 = (tBust5 > 0.001) && (state.viewMode !== 'structure');
+gBrancusiMonument.visible = showBust5;
+gFriezeTiles.visible      = showBust5;
+signPlaque.visible        = showBust5;
+brancusiClipPlane.constant = showBust5
+? ((tBust5 >= 0.995) ? 120.0 : (PLINTH_H + 1.45 + easeOutCubic(tBust5) * 3.85))
 : 0.0;
 const t6 = stageLocal(p, 6);
 gMusesStage.visible = (t6 > 0.001) && (state.viewMode !== 'structure');
+const tMuseRise = clamp01(t6 / 0.50);
 musesClipPlane.constant = gMusesStage.visible
-? ((t6 >= 0.995) ? 120.0 : (PLINTH_H + easeOutCubic(t6) * 8.5))
+? ((tMuseRise >= 0.995) ? 120.0 : (PLINTH_H + 1.55 + tMuseRise * 5.65))
 : 0.0;
 const t7 = stageLocal(p, 7);
 gSiteStage.visible = (t7 > 0.001) && (state.viewMode !== 'structure');
@@ -3606,6 +3671,12 @@ const lampProgress=clamp01((t7-.48)/.32);
 const sSite = Math.max(0.02, easeOutCubic(clamp01(t7 / 0.45)));
 gSiteStage.scale.set(sSite, 1.0, sSite);
 }
+const tBench7 = clamp01((t7 - 0.45) / 0.25);
+const showBenches = gSiteStage.visible && (tBench7 > 0.001);
+benchList.forEach(b => { b.visible = showBenches; });
+benchClipPlane.constant = showBenches
+? ((tBench7 >= 0.995) ? 120.0 : (easeOutCubic(tBench7) * 1.15))
+: 0.0;
 ciufleaPavingGroup.visible = gSiteStage.visible;
 if (ciufleaPavingGroup.visible && ciufleaPavingItems.length) {
 const nP = ciufleaPavingItems.length;
@@ -3898,6 +3969,7 @@ if (pill)   pill.addEventListener('click', () => setSunPanelOpen(true));
 updateSunDialUI();
 })();
 const audioCache = new Map();
+const audioRawCache = new Map();
 let currentAudio = null;
 let audioSeqToken = 0;
 function setVoiceStatus(mode, msg) {
@@ -3926,7 +3998,7 @@ view.setUint16(34, 16, true);
 writeStr(36, 'data');
 view.setUint32(40, len, true);
 new Uint8Array(buffer, 44).set(pcmBytes);
-return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+return { url: URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' })), buffer };
 }
 async function fetchGeminiNeuralAudio(stageIdx, voiceId) {
 const cacheKey = `${voiceId}_${stageIdx}`;
@@ -3956,9 +4028,15 @@ const mime = inlineData.mimeType || 'audio/L16;rate=24000';
 let blobUrl = null;
 if (mime.includes('L16') || mime.includes('pcm')) {
 const rateMatch = mime.match(/rate=(\d+)/);
-blobUrl = pcm16ToWavBlobUrl(inlineData.data, rateMatch ? parseInt(rateMatch[1], 10) : 24000);
+const wavObj = pcm16ToWavBlobUrl(inlineData.data, rateMatch ? parseInt(rateMatch[1], 10) : 24000);
+blobUrl = wavObj.url;
+audioRawCache.set(cacheKey, wavObj.buffer);
 } else {
 blobUrl = `data:${mime};base64,${inlineData.data}`;
+const rawBin = atob(inlineData.data);
+const rawU8 = new Uint8Array(rawBin.length);
+for (let i = 0; i < rawBin.length; i++) rawU8[i] = rawBin.charCodeAt(i);
+audioRawCache.set(cacheKey, rawU8.buffer);
 }
 audioCache.set(cacheKey, blobUrl);
 return blobUrl;
@@ -4010,7 +4088,7 @@ if (stageIdx + 1 < STAGES.length) fetchGeminiNeuralAudio(stageIdx + 1, state.sel
 if (stageIdx + 2 < STAGES.length) fetchGeminiNeuralAudio(stageIdx + 2, state.selectedVoice);
 const audio = new Audio(blobUrl);
 currentAudio = audio;
-if (videoExport && videoExport.active && videoExport.audioCtx && videoExport.audioDest) {
+if (videoExport && videoExport.active && videoExport.mode === 'mediarecorder' && videoExport.audioCtx && videoExport.audioDest) {
 try {
 const srcNode = videoExport.audioCtx.createMediaElementSource(audio);
 srcNode.connect(videoExport.audioDest);
@@ -4040,12 +4118,16 @@ jumpToStage(stageIdx + 1, true);
 } else if (state.playing) {
 eveningState.autoEvening = true;
 setProgressUI(1.0);
-state.finaleShowRemaining = 6.0;
+state.finaleShowRemaining = 11.0;
 }
 };
 try {
 await audio.play();
 if (myToken !== audioSeqToken) { audio.pause(); return false; }
+if (videoExport && videoExport.active && videoExport.mode === 'webcodecs') {
+if (!videoExport.recordedClips) videoExport.recordedClips = [];
+videoExport.recordedClips.push({ cacheKey: `${state.selectedVoice}_${stageIdx}`, blobUrl, startUs: videoExport.videoTimeUs || 0 });
+}
 state.audioLoading = false;
 state.audioPlaying = true;
 if (state.playing && playBtn) playBtn.textContent = '⏸';
@@ -4477,8 +4559,8 @@ for(const o of [posterWallStone,bWallStone])insideWall(o,[0,0,-1],whiteEntry);
 insideWall(rightJambPier,[-1,0,0],whiteEntry);
 box(gSalaMare,.06,5.845,19.18,-27.25,4.2725,-13.95,whiteWall);
 box(gSalaMare,2.94,5.845,.06,-25.81,4.2725,-4.33,whiteWall);
-const galleryPane=makeMat({color:0x80b2c8,roughness:.12,metalness:.08,transparent:true,opacity:.32,depthWrite:false,side:THREE.FrontSide,clippingPlanes:[podiumClipPlane]},'glass');
-const alloy=makeMat({color:0x999a96,roughness:.43,metalness:.12},'decor');
+const galleryPane=makeMat({color:0x80b2c8,roughness:.12,metalness:.08,transparent:true,opacity:.32,depthWrite:false,side:THREE.FrontSide,clippingPlanes:[winGlassClipPlane]},'glass');
+const alloy=makeMat({color:0x999a96,roughness:.43,metalness:.12,clippingPlanes:[winFrameClipPlane],clipShadows:true},'decor');
 gEnvelopeStage.traverse(o=>{
 if(o.material===matSlitWindowGlass)o.material=galleryPane;
 if(o.material!==matWhiteFrame||!o.parent.children.some(c=>c.material===matSlitWindowGlass||c.material===galleryPane))return;
@@ -4487,7 +4569,7 @@ if(o.userData.omit)o.visible=false;
 });
 (function openings(){
 const h=6.35,base=1.35;
-const outer=makeMat({color:0x243540,roughness:.18,metalness:.24,transparent:true,opacity:.66,side:THREE.FrontSide,clippingPlanes:[podiumClipPlane]},'glass');
+const outer=makeMat({color:0x243540,roughness:.18,metalness:.24,transparent:true,opacity:.66,side:THREE.FrontSide,clippingPlanes:[winGlassClipPlane]},'glass');
 const angles=[[-14.35,-1],[1.15,1],[8.55,-1],[24.55,1],[31.95,-1]],piers=[-6.75,16.45,40.05];
 const granite=makeMat({map:texDarkGranite,color:0x595c61,roughness:.54,clippingPlanes:[podiumClipPlane]},'finish');
 function slab(parent,points,y,depth,material){
@@ -4571,6 +4653,414 @@ if(!obj.isGroup)continue;const width=obj.children[0].geometry.parameters.width;
 const sh=item(obj,new THREE.PlaneGeometry(width*1.5+.6,width>2?.98:width*1.6+.57),shade,0,.007,0);
 sh.rotation.x=-Math.PI/2;sh.castShadow=false;
 }
+})();
+(function bindStage5ClipPlanes() {
+function applyClipToObject(obj, plane, skipMats) {
+const matMap = new Map();
+obj.traverse(o => {
+if (!o.isMesh || !o.material) return;
+const wrap = (m) => {
+if (skipMats && skipMats.has(m)) return m;
+if (!matMap.has(m)) {
+const cm = m.clone();
+cm.clippingPlanes = [plane];
+cm.clipShadows = true;
+matMap.set(m, cm);
+}
+return matMap.get(m);
+};
+o.material = Array.isArray(o.material) ? o.material.map(wrap) : wrap(o.material);
+});
+}
+[posterWallPlinth, bWallPlinth, rightJambPlinth].forEach(m => gPodiumBase.attach(m));
+applyClipToObject(colInfGroup, colInfClipPlane);
+const directBrancusiMats = new Set([matBustBronze, matBustPlaqueL, matBustPlaqueR, matSignFace]);
+directBrancusiMats.forEach(m => { m.clippingPlanes = [brancusiClipPlane]; m.clipShadows = true; });
+[gBrancusiMonument, gFriezeTiles, signPlaque].forEach(o => applyClipToObject(o, brancusiClipPlane, directBrancusiMats));
+benchList.forEach(b => applyClipToObject(b, benchClipPlane));
+projectorItems.forEach(p => applyClipToObject(p, projectorClipPlane));
+})();
+(function rebuildSalaMicaDoorWall() {
+// Rebuild divLBack / divLFront / divLTop AFTER finishSurfaces() so baked solidCuts cannot re-fill the shifted doorway (z = 3.13..5.03)
+divLBack.geometry = new THREE.BoxGeometry(0.28, divH, 8.13);
+divLBack.position.set(divLX, PLINTH_H + divH * 0.5, -0.935);
+divLFront.geometry = new THREE.BoxGeometry(0.28, divH, 2.57);
+divLFront.position.set(divLX, PLINTH_H + divH * 0.5, 6.315);
+divLTop.geometry = new THREE.BoxGeometry(0.28, divH - divLDoorH, divLDoorW);
+divLTop.position.set(divLX, PLINTH_H + divLDoorH + (divH - divLDoorH) * 0.5, divLDoorZ);
+for (let i = structuralVariants.length - 1; i >= 0; i--) {
+if (structuralVariants[i][0] === divLBack || structuralVariants[i][0] === divLFront || structuralVariants[i][0] === divLTop) {
+structuralVariants.splice(i, 1);
+}
+}
+// Create smooth hinge pivots for Sala Mare double glass doors and Sala Mica glass door
+rootGroup.updateMatrixWorld(true);
+window.__smDoorPivots = salaMareDoorLeaves.map(item => {
+const pv = new THREE.Group();
+pv.position.set(divX, PLINTH_H, divDoorZ + item.side * (divDoorW * 0.5));
+gVestibuleDivider.add(pv);
+pv.updateMatrixWorld(true);
+pv.attach(item.leaf);
+pv.attach(item.handle);
+return { pivot: pv, side: item.side };
+});
+const pvMic = new THREE.Group();
+pvMic.position.set(divLX, PLINTH_H, divLDoorZ - divLDoorW * 0.5);
+gVestibuleDividerL.add(pvMic);
+pvMic.updateMatrixWorld(true);
+pvMic.attach(dlGlass);
+pvMic.attach(dlHandle);
+window.__smicaDoorPivot = pvMic;
+})();
+const fireworksShow = (function createFireworksSystem() {
+const group = new THREE.Group();
+group.visible = false;
+rootGroup.add(group);
+// Bright hot-core radial bloom sprite texture
+const spCan = document.createElement('canvas');
+spCan.width = 64; spCan.height = 64;
+const spCtx = spCan.getContext('2d');
+const grad = spCtx.createRadialGradient(32, 32, 0.5, 32, 32, 30);
+grad.addColorStop(0.0, 'rgba(255,255,255,1)');
+grad.addColorStop(0.18, 'rgba(255,252,235,0.95)');
+grad.addColorStop(0.45, 'rgba(255,220,150,0.42)');
+grad.addColorStop(1.0, 'rgba(0,0,0,0)');
+spCtx.fillStyle = grad;
+spCtx.fillRect(0, 0, 64, 64);
+const sparkTex = new THREE.CanvasTexture(spCan);
+// Multi-segment smooth trails (6 history points = 5 luminous ribbon segments per spark)
+const MAX_P = 3200;
+const TRAIL_PTS = 6;
+const SEGS_PER_P = TRAIL_PTS - 1;
+const ptPos = new Float32Array(MAX_P * 3);
+const ptCol = new Float32Array(MAX_P * 3);
+const lnPos = new Float32Array(MAX_P * SEGS_PER_P * 6);
+const lnCol = new Float32Array(MAX_P * SEGS_PER_P * 6);
+const ptGeo = new THREE.BufferGeometry();
+ptGeo.setAttribute('position', new THREE.BufferAttribute(ptPos, 3));
+ptGeo.setAttribute('color', new THREE.BufferAttribute(ptCol, 3));
+ptGeo.setDrawRange(0, 0);
+const ptMat = new THREE.PointsMaterial({
+size: 1.55, map: sparkTex, vertexColors: true, transparent: true, opacity: 1.0,
+blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+});
+const pointsMesh = new THREE.Points(ptGeo, ptMat);
+pointsMesh.frustumCulled = false;
+group.add(pointsMesh);
+const lnGeo = new THREE.BufferGeometry();
+lnGeo.setAttribute('position', new THREE.BufferAttribute(lnPos, 3));
+lnGeo.setAttribute('color', new THREE.BufferAttribute(lnCol, 3));
+lnGeo.setDrawRange(0, 0);
+const lnMat = new THREE.LineBasicMaterial({
+vertexColors: true, transparent: true, opacity: 0.95,
+blending: THREE.AdditiveBlending, depthWrite: false
+});
+const linesMesh = new THREE.LineSegments(lnGeo, lnMat);
+linesMesh.frustumCulled = false;
+group.add(linesMesh);
+// Gentle drifting festive snow / night glitter particles (matching reference video)
+const SNOW_N = 320;
+const snPos = new Float32Array(SNOW_N * 3);
+const snCol = new Float32Array(SNOW_N * 3);
+const snVel = new Float32Array(SNOW_N * 3);
+for (let i = 0; i < SNOW_N; i++) {
+snPos[i * 3]     = -62 + Math.random() * 124;
+snPos[i * 3 + 1] = 2 + Math.random() * 58;
+snPos[i * 3 + 2] = -32 + Math.random() * 88;
+snVel[i * 3]     = (Math.random() - 0.5) * 1.4;
+snVel[i * 3 + 1] = -(1.4 + Math.random() * 1.8);
+snVel[i * 3 + 2] = (Math.random() - 0.5) * 1.2;
+const b = 0.55 + Math.random() * 0.45;
+snCol[i * 3] = b; snCol[i * 3 + 1] = b * 0.97; snCol[i * 3 + 2] = b * 0.92;
+}
+const snGeo = new THREE.BufferGeometry();
+snGeo.setAttribute('position', new THREE.BufferAttribute(snPos, 3));
+snGeo.setAttribute('color', new THREE.BufferAttribute(snCol, 3));
+const snowMesh = new THREE.Points(snGeo, new THREE.PointsMaterial({
+size: 0.85, map: sparkTex, vertexColors: true, transparent: true, opacity: 0.72,
+blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+}));
+snowMesh.frustumCulled = false;
+group.add(snowMesh);
+const flashLight = new THREE.PointLight(0xffd27d, 0.0, 150, 1.25);
+flashLight.position.set(2, 40, -6);
+group.add(flashLight);
+const rockets = [];
+const sparks = [];
+let launchTimer = 0.0;
+let showStep = 0;
+let flashIntensity = 0.0;
+let trailSampleAcc = 0.0;
+const tmpCol = new THREE.Color();
+function addSpark(x, y, z, vx, vy, vz, hex, life, drag, grav, strobe, splitHex) {
+if (sparks.length >= MAX_P - 1) return;
+tmpCol.setHex(hex);
+const hist = new Float32Array(TRAIL_PTS * 3);
+for (let k = 0; k < TRAIL_PTS; k++) { hist[k * 3] = x; hist[k * 3 + 1] = y; hist[k * 3 + 2] = z; }
+sparks.push({
+x, y, z, vx, vy, vz, hist,
+r: tmpCol.r, g: tmpCol.g, b: tmpCol.b,
+age: 0, life, drag, grav,
+strobe: !!strobe, strobePhase: Math.random() * 20,
+splitHex: splitHex || 0, hasSplit: false
+});
+}
+function spawnGoldenRainCurtain() {
+// Exact match for reference video 00:00-00:01: dense curtain of long vertical warm-gold & rose-gold falling streaks across the sky
+for (let i = 0; i < 110; i++) {
+const rx = -46 + Math.random() * 98;
+const ry = 36 + Math.random() * 20;
+const rz = -22 + Math.random() * 26;
+const hex = (i % 4 === 0) ? 0xffb3a7 : ((i % 2 === 0) ? 0xffe49e : 0xffc857);
+addSpark(rx, ry, rz, (Math.random() - 0.5) * 0.9, -(2.0 + Math.random() * 2.4), (Math.random() - 0.5) * 0.9, hex, 2.8 + Math.random() * 1.1, 0.985, 2.2, i % 5 === 0, 0);
+}
+}
+function spawnRocket(kind, xPos, yPeak, zPos, pal) {
+const sx = (xPos !== undefined) ? xPos : (-34 + Math.random() * 76);
+const sz = (zPos !== undefined) ? zPos : (-20 + Math.random() * 20);
+const ty = (yPeak !== undefined) ? yPeak : (34 + Math.random() * 15);
+rockets.push({
+x: sx, y: 12.0, z: sz,
+vx: (Math.random() - 0.5) * 2.4,
+vy: 26 + Math.random() * 6,
+vz: (Math.random() - 0.5) * 2.0,
+targetY: ty, kind, pal: pal || [0xfff4cc, 0xffca4b, 0xff9f1c], trailAcc: 0
+});
+}
+function explodeRocket(rk) {
+const { x, y, z, kind, pal } = rk;
+flashLight.position.set(x, y, z);
+flashLight.color.setHex(pal[0]);
+flashIntensity = (kind === 'super_chrysanthemum') ? 8.5 : 5.5;
+const c0 = pal[0], c1 = pal[1], c2 = pal[2];
+if (kind === 'super_chrysanthemum') {
+// Reference video 00:05+: MASSIVE dense radial golden-white sunburst with 220 long crisp spokes + brilliant core + inner pistil
+const n = 220;
+for (let i = 0; i < n; i++) {
+const u = (i + 0.5) / n, v = ((i * 0.61803398875) % 1);
+const theta = 2 * Math.PI * v + (Math.random() - 0.5) * 0.14;
+const phi = Math.acos(1 - 2 * u) + (Math.random() - 0.5) * 0.08;
+const spd = 16.5 + Math.random() * 4.5;
+const col = (i % 4 === 0) ? 0xffffff : ((i % 2 === 0) ? c0 : c1);
+addSpark(x, y, z, spd * Math.sin(phi) * Math.cos(theta), spd * Math.cos(phi), spd * Math.sin(phi) * Math.sin(theta), col, 2.3 + Math.random() * 0.7, 0.964, 4.6, i % 7 === 0, 0);
+}
+// Bright white-gold inner core & secondary pistil
+for (let j = 0; j < 48; j++) {
+const a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1);
+const spd = 5.5 + Math.random() * 3.5;
+addSpark(x, y, z, spd * Math.sin(b) * Math.cos(a), spd * Math.cos(b), spd * Math.sin(b) * Math.sin(a), 0xffffff, 1.35 + Math.random() * 0.4, 0.955, 3.8, true, 0);
+}
+} else if (kind === 'crimson_peony') {
+// Reference video 00:02-00:04: vivid crimson-pink / ruby & warm-gold bursts
+const n = 150;
+for (let i = 0; i < n; i++) {
+const a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1);
+const spd = 11.5 + Math.random() * 4.5;
+const col = (i % 3 === 0) ? 0xffd166 : ((i % 2 === 0) ? 0xff2e63 : 0xff7597);
+addSpark(x, y, z, spd * Math.sin(b) * Math.cos(a), spd * Math.cos(b), spd * Math.sin(b) * Math.sin(a), col, 1.7 + Math.random() * 0.55, 0.962, 4.8, i % 4 === 0, 0);
+}
+} else if (kind === 'willow') {
+// Kamuro / Golden Willow: wide sweeping slow-falling golden rain arches
+const n = 175;
+for (let i = 0; i < n; i++) {
+const a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1);
+const spd = 11.0 + Math.random() * 6.0;
+const col = (i % 3 === 0) ? 0xfff5d6 : ((i % 2 === 0) ? 0xffcf56 : 0xffa62b);
+addSpark(x, y, z, spd * Math.sin(b) * Math.cos(a), spd * Math.cos(b) + 2.0, spd * Math.sin(b) * Math.sin(a), col, 2.8 + Math.random() * 0.9, 0.956, 6.6, false, 0);
+}
+} else if (kind === 'palm') {
+// Golden Palm: 9 thick curved fronds with bright strobe tips
+const fronds = 9;
+for (let f = 0; f < fronds; f++) {
+const ang = (f / fronds) * Math.PI * 2 + (Math.random() - 0.5) * 0.22;
+const elev = 0.22 + Math.random() * 0.55;
+for (let k = 0; k < 14; k++) {
+const spd = 7.5 + k * 1.1;
+addSpark(x, y, z, Math.cos(ang) * Math.cos(elev) * spd, Math.sin(elev) * spd, Math.sin(ang) * Math.cos(elev) * spd, k > 10 ? 0xffffff : 0xffca3a, 1.85 + Math.random() * 0.5, 0.962, 6.0, k > 10, 0);
+}
+}
+} else if (kind === 'ring') {
+// Saturn Ring with contrasting inner core
+const n = 84;
+const q = new THREE.Quaternion().setFromEuler(new THREE.Euler((Math.random() - 0.5) * 0.85, Math.random() * Math.PI, (Math.random() - 0.5) * 0.85));
+const tv = new THREE.Vector3();
+for (let i = 0; i < n; i++) {
+const a = (i / n) * Math.PI * 2;
+tv.set(Math.cos(a) * 15.5, 0, Math.sin(a) * 15.5).applyQuaternion(q);
+addSpark(x, y, z, tv.x, tv.y, tv.z, c0, 1.75 + Math.random() * 0.3, 0.968, 4.0, false, 0);
+}
+for (let j = 0; j < 36; j++) {
+const a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1);
+const spd = 5.5 + Math.random() * 2.5;
+addSpark(x, y, z, spd * Math.sin(b) * Math.cos(a), spd * Math.cos(b), spd * Math.sin(b) * Math.sin(a), c2, 1.4, 0.96, 4.2, true, 0);
+}
+} else if (kind === 'strobe') {
+// Glittering Brocade Strobe Crown
+const n = 160;
+for (let i = 0; i < n; i++) {
+const a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1);
+const spd = 11.5 + Math.random() * 6.5;
+addSpark(x, y, z, spd * Math.sin(b) * Math.cos(a), spd * Math.cos(b), spd * Math.sin(b) * Math.sin(a), i % 2 === 0 ? 0xffffff : c0, 2.2 + Math.random() * 0.7, 0.96, 4.8, true, 0);
+}
+} else {
+// Crossette: primary comets splitting into vivid secondary mini-bursts
+const n = 12;
+for (let i = 0; i < n; i++) {
+const u = (i + 0.5) / n, v = Math.random();
+const theta = 2 * Math.PI * v, phi = Math.acos(2 * u - 1);
+const spd = 14.0 + Math.random() * 2.5;
+addSpark(x, y, z, spd * Math.sin(phi) * Math.cos(theta), spd * Math.cos(phi), spd * Math.sin(phi) * Math.sin(theta), c0, 1.15, 0.97, 4.0, false, c1);
+}
+}
+}
+// Choreographed show mirroring artificii.mp4: Golden Rain -> Crimson & Gold Peonies -> Massive Twin Super-Chrysanthemums -> Willow, Palm, Ring, Strobe, Crossette -> Grand Finale
+function launchNextBeat() {
+const beat = showStep % 7;
+showStep++;
+if (beat === 0) {
+spawnGoldenRainCurtain();
+spawnRocket('crimson_peony', -14, 34, -8, [0xff2e63, 0xff7597, 0xffd166]);
+} else if (beat === 1) {
+spawnRocket('crimson_peony', -18, 35, -10, [0xff2e63, 0xff85a1, 0xffe066]);
+spawnRocket('willow', 16, 40, -12, [0xfff3c4, 0xffca4b, 0xff9f1c]);
+} else if (beat === 2) {
+// Twin giant super-chrysanthemums framing left & right sky just like 00:05 of reference video!
+spawnRocket('super_chrysanthemum', -24, 38, -8, [0xfff5d6, 0xffcf56, 0xffffff]);
+spawnRocket('super_chrysanthemum',  26, 43, -12, [0xfff2cc, 0xffbe3b, 0xffffff]);
+} else if (beat === 3) {
+spawnRocket('palm', 2, 42, -10, [0xffd54f, 0xffa000, 0xffffff]);
+spawnRocket('ring', -28, 36, -6, [0x38bdf8, 0x818cf8, 0xffd54f]);
+} else if (beat === 4) {
+spawnRocket('strobe', 20, 41, -10, [0xffe599, 0xffb703, 0xffffff]);
+spawnRocket('crossette', -8, 39, -12, [0xf43f5e, 0xffd166, 0xffffff]);
+} else if (beat === 5) {
+spawnGoldenRainCurtain();
+spawnRocket('super_chrysanthemum', 6, 44, -10, [0xfff4cc, 0xffc857, 0xffffff]);
+} else {
+// Grand multi-shell twin crown + crimson center salvo
+spawnRocket('super_chrysanthemum', -26, 39, -8, [0xfff5d6, 0xffcf56, 0xffffff]);
+spawnRocket('crimson_peony', 0, 34, -6, [0xff2e63, 0xff85a1, 0xffd166]);
+spawnRocket('super_chrysanthemum', 28, 43, -12, [0xfff2cc, 0xffbe3b, 0xffffff]);
+}
+}
+function clear() {
+rockets.length = 0;
+sparks.length = 0;
+flashIntensity = 0;
+flashLight.intensity = 0;
+showStep = 0;
+launchTimer = 0;
+ptGeo.setDrawRange(0, 0);
+lnGeo.setDrawRange(0, 0);
+group.visible = false;
+}
+function update(dt, active) {
+if (!active) {
+if (group.visible) clear();
+return;
+}
+group.visible = true;
+launchTimer -= dt;
+if (launchTimer <= 0) {
+launchNextBeat();
+launchTimer = 1.25 + Math.random() * 0.45;
+}
+// Drift winter snow particles gently
+for (let i = 0; i < SNOW_N; i++) {
+const i3 = i * 3;
+snPos[i3]     += snVel[i3] * dt;
+snPos[i3 + 1] += snVel[i3 + 1] * dt;
+snPos[i3 + 2] += snVel[i3 + 2] * dt;
+if (snPos[i3 + 1] < 1.5) {
+snPos[i3]     = -62 + Math.random() * 124;
+snPos[i3 + 1] = 54 + Math.random() * 8;
+snPos[i3 + 2] = -32 + Math.random() * 88;
+}
+}
+snGeo.attributes.position.needsUpdate = true;
+for (let i = rockets.length - 1; i >= 0; i--) {
+const rk = rockets[i];
+rk.x += rk.vx * dt; rk.y += rk.vy * dt; rk.z += rk.vz * dt;
+rk.vy -= 4.0 * dt;
+rk.trailAcc += dt;
+if (rk.trailAcc >= 0.025) {
+rk.trailAcc = 0;
+addSpark(rk.x, rk.y, rk.z, (Math.random() - 0.5) * 1.2, -2.5, (Math.random() - 0.5) * 1.2, 0xffe082, 0.36, 0.94, 2.8, false, 0);
+}
+if (rk.y >= rk.targetY || rk.vy <= 2.5) {
+explodeRocket(rk);
+rockets.splice(i, 1);
+}
+}
+trailSampleAcc += dt;
+const shiftHist = trailSampleAcc >= 0.028;
+if (shiftHist) trailSampleAcc = 0;
+const dragPow = dt * 60;
+for (let i = sparks.length - 1; i >= 0; i--) {
+const sp = sparks[i];
+sp.age += dt;
+if (sp.age >= sp.life) { sparks.splice(i, 1); continue; }
+if (sp.splitHex && !sp.hasSplit && sp.age >= sp.life * 0.55) {
+sp.hasSplit = true;
+for (let k = 0; k < 16; k++) {
+const a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1);
+const s2 = 6.0 + Math.random() * 3.0;
+addSpark(sp.x, sp.y, sp.z, Math.sin(b) * Math.cos(a) * s2, Math.cos(b) * s2, Math.sin(b) * Math.sin(a) * s2, sp.splitHex, 0.95 + Math.random() * 0.35, 0.955, 5.2, true, 0);
+}
+sparks.splice(i, 1);
+continue;
+}
+const d = Math.pow(sp.drag, dragPow);
+sp.vx *= d; sp.vy *= d; sp.vz *= d;
+sp.vy -= sp.grav * dt;
+sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.z += sp.vz * dt;
+if (shiftHist) {
+for (let k = TRAIL_PTS - 1; k >= 1; k--) {
+sp.hist[k * 3]     = sp.hist[(k - 1) * 3];
+sp.hist[k * 3 + 1] = sp.hist[(k - 1) * 3 + 1];
+sp.hist[k * 3 + 2] = sp.hist[(k - 1) * 3 + 2];
+}
+sp.hist[0] = sp.x; sp.hist[1] = sp.y; sp.hist[2] = sp.z;
+}
+}
+if (flashIntensity > 0.01) {
+flashIntensity *= Math.exp(-4.8 * dt);
+flashLight.intensity = flashIntensity;
+} else {
+flashLight.intensity = 0;
+}
+let pIdx = 0, lIdx = 0;
+for (let i = 0; i < sparks.length; i++) {
+const sp = sparks[i];
+const fade = Math.max(0, 1 - sp.age / sp.life);
+const flicker = sp.strobe ? (0.30 + 0.70 * Math.abs(Math.sin(sp.age * 26 + sp.strobePhase))) : 1.0;
+const bri = Math.pow(fade, 1.45) * flicker;
+ptPos[pIdx] = sp.x; ptPos[pIdx + 1] = sp.y; ptPos[pIdx + 2] = sp.z;
+ptCol[pIdx] = sp.r * bri; ptCol[pIdx + 1] = sp.g * bri; ptCol[pIdx + 2] = sp.b * bri;
+pIdx += 3;
+for (let s = 0; s < SEGS_PER_P; s++) {
+const h0 = s * 3, h1 = (s + 1) * 3;
+const f0 = (1 - s / SEGS_PER_P) * bri;
+const f1 = (1 - (s + 1) / SEGS_PER_P) * bri * 0.75;
+lnPos[lIdx]     = (s === 0) ? sp.x : sp.hist[h0];
+lnPos[lIdx + 1] = (s === 0) ? sp.y : sp.hist[h0 + 1];
+lnPos[lIdx + 2] = (s === 0) ? sp.z : sp.hist[h0 + 2];
+lnPos[lIdx + 3] = sp.hist[h1];
+lnPos[lIdx + 4] = sp.hist[h1 + 1];
+lnPos[lIdx + 5] = sp.hist[h1 + 2];
+lnCol[lIdx]     = sp.r * f0; lnCol[lIdx + 1] = sp.g * f0; lnCol[lIdx + 2] = sp.b * f0;
+lnCol[lIdx + 3] = sp.r * f1; lnCol[lIdx + 4] = sp.g * f1; lnCol[lIdx + 5] = sp.b * f1;
+lIdx += 6;
+}
+}
+ptGeo.attributes.position.needsUpdate = true;
+ptGeo.attributes.color.needsUpdate = true;
+ptGeo.setDrawRange(0, sparks.length);
+lnGeo.attributes.position.needsUpdate = true;
+lnGeo.attributes.color.needsUpdate = true;
+lnGeo.setDrawRange(0, sparks.length * SEGS_PER_P * 2);
+}
+return { update, clear };
 })();
 (function fillCiufleaCornerGap(){
  const gTop = new THREE.BoxGeometry(1.86, 0.26, 41.8);
@@ -5208,7 +5698,7 @@ jumpToStage(state.activeStage + 1, true);
 } else {
 eveningState.autoEvening = true;
 setProgressUI(1.0);
-state.finaleShowRemaining = 6.0;
+state.finaleShowRemaining = 11.0;
 }
 } else {
 setProgressUI(nextP);
@@ -5218,7 +5708,13 @@ setProgressUI(nextP);
 }
 if (state.playing && state.autoCam && !orbit.isDragging && !state.audioLoading) {
 if (state.finaleShowRemaining > 0) {
-orbit.desiredSpherical.theta += dt * 0.14;
+const fU = clamp01(1 - state.finaleShowRemaining / 11.0);
+const fAngle = -0.68 + fU * 1.15;
+const fRad = 80.0;
+const fTgt = new THREE.Vector3(2, 24.0, -6);
+const fPos = new THREE.Vector3(fTgt.x + Math.sin(fAngle) * fRad, 13.0 + Math.sin(fU * Math.PI) * 2.5, fTgt.z + Math.cos(fAngle) * fRad);
+orbit.desiredTarget.copy(fTgt);
+orbit.desiredSpherical.setFromVector3(fPos.sub(fTgt));
 } else {
 const stCam = STAGES[state.activeStage] || STAGES[0];
 const localU = clamp01((state.progress - stCam.start) / Math.max(0.0001, stCam.end - stCam.start));
@@ -5244,17 +5740,36 @@ eveningState.phase += dt * 1.1;
 const pulse = 0.93 + 0.07 * Math.sin(eveningState.phase);
 brancusiSpot.intensity = ((state.lightMode === 'night') ? 4.2 : 3.4) * pulse;
 }
-const joined=state.viewMode==='complete' && stageLocal(state.progress,4)>=.999;
+const joined=state.viewMode==='complete' && stageLocal(state.progress,3)>=.999;
 for(const [obj,full,trimmed] of structuralVariants)obj.geometry=joined?trimmed:full;
+const fwActive = gNewYearDecor.visible && (stageLocal(state.progress, 7) >= 0.96 || state.finaleShowRemaining > 0);
+fireworksShow.update(dt, fwActive);
 renderer.render(scene, camera);
 if (videoExport.active) {
-const isRecPaused = state.audioLoading || (videoExport.recorder && videoExport.recorder.state === 'paused');
+const isRecPaused = !videoExport.recordingStarted || state.audioLoading || (videoExport.recorder && videoExport.recorder.state === 'paused');
 if (!isRecPaused && videoExport.ctx && videoExport.canvas) {
+if (videoExport.mode === 'webcodecs') {
+videoExport.frameAccum += dt;
+if (videoExport.frameAccum >= 0.032) {
+const stepSec = Math.min(0.1, videoExport.frameAccum);
+videoExport.frameAccum = 0;
+if (videoExport.videoEncoder && videoExport.videoEncoder.state === 'configured' && videoExport.videoEncoder.encodeQueueSize < 8) {
 videoExport.ctx.drawImage(renderer.domElement, 0, 0, videoExport.canvas.width, videoExport.canvas.height);
+const durUs = Math.max(16667, Math.round(stepSec * 1e6));
+const vf = new VideoFrame(videoExport.canvas, { timestamp: videoExport.videoTimeUs, duration: durUs });
+videoExport.videoEncoder.encode(vf, { keyFrame: (videoExport.frameCount % 60) === 0 });
+vf.close();
+videoExport.videoTimeUs += durUs;
+videoExport.frameCount++;
+}
+}
+} else {
+videoExport.ctx.drawImage(renderer.domElement, 0, 0, videoExport.canvas.width, videoExport.canvas.height);
+}
 }
 if (videoExport.btn) {
 const pct = Math.round(clamp01(state.progress) * 100);
-videoExport.btn.textContent = isRecPaused ? ('⏸ Încarcă voce (' + pct + '%)') : ('⏹ Oprește (' + pct + '%)');
+videoExport.btn.textContent = isRecPaused ? ('⏸ Încarcă voce (' + pct + '%)') : ('⏹ Oprește MP4 (' + pct + '%)');
 }
 if (!state.playing && !state.audioLoading && state.progress >= 0.999 && state.finaleShowRemaining <= 0) {
 stopVideoExport(false);
@@ -5288,51 +5803,365 @@ prevVoice: true,
 prevAutoCam: true,
 btn: document.getElementById('btn-export-video')
 };
-function pickVideoFormat(withAudio) {
+class MiniMP4Muxer {
+constructor({ width, height, sampleRate = 48000, channels = 2 }) {
+this.width = width;
+this.height = height;
+this.sampleRate = sampleRate;
+this.channels = channels;
+this.vTimescale = 90000;
+this.aTimescale = sampleRate;
+this.avcC = null;
+this.audioConfig = null;
+this.vSamples = [];
+this.aSamples = [];
+this.pcmAudio = null;
+}
+setRawPCM(pcmBytes, sampleCount, sampleRate, channels) {
+this.pcmAudio = { data: pcmBytes, sampleCount, sampleRate, channels };
+}
+addVideoChunk(data, durationUs, isKey, avcC) {
+if (avcC && !this.avcC) this.avcC = new Uint8Array(avcC);
+const dur = Math.max(1, Math.round((durationUs || 33333) * this.vTimescale / 1e6));
+this.vSamples.push({ data: new Uint8Array(data), dur, key: !!isKey });
+}
+addAudioChunk(data, durationUs, audioConfig) {
+if (audioConfig && !this.audioConfig) this.audioConfig = new Uint8Array(audioConfig);
+const dur = Math.max(1, Math.round((durationUs || 21333) * this.aTimescale / 1e6));
+this.aSamples.push({ data: new Uint8Array(data), dur });
+}
+_u32(v) { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, v >>> 0, false); return b; }
+_u16(v) { const b = new Uint8Array(2); new DataView(b.buffer).setUint16(0, v & 0xffff, false); return b; }
+_str(s) { const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+_cat(arrs) {
+let len = 0; for (const a of arrs) len += a.byteLength;
+const out = new Uint8Array(len); let off = 0;
+for (const a of arrs) { out.set(a, off); off += a.byteLength; }
+return out;
+}
+_box(type, ...parts) {
+const body = this._cat(parts);
+return this._cat([this._u32(8 + body.byteLength), this._str(type), body]);
+}
+_fullBox(type, ver, flags, ...parts) {
+const vf = new Uint8Array([ver & 0xff, (flags >> 16) & 0xff, (flags >> 8) & 0xff, flags & 0xff]);
+return this._box(type, vf, ...parts);
+}
+_defaultAudioSpecificConfig() {
+const freqs = [96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000,7350];
+let fi = freqs.indexOf(this.sampleRate);
+if (fi < 0) fi = 3;
+const b0 = (2 << 3) | (fi >> 1);
+const b1 = ((fi & 1) << 7) | ((this.channels & 0x0f) << 3);
+return new Uint8Array([b0, b1]);
+}
+_buildStts(samples) {
+const entries = [];
+for (const s of samples) {
+if (entries.length && entries[entries.length - 1].dur === s.dur) entries[entries.length - 1].cnt++;
+else entries.push({ cnt: 1, dur: s.dur });
+}
+const parts = [this._u32(entries.length)];
+for (const e of entries) { parts.push(this._u32(e.cnt), this._u32(e.dur)); }
+return this._fullBox('stts', 0, 0, ...parts);
+}
+_buildStsz(samples) {
+const parts = [this._u32(0), this._u32(samples.length)];
+for (const s of samples) parts.push(this._u32(s.data.byteLength));
+return this._fullBox('stsz', 0, 0, ...parts);
+}
+_buildStsc(count) {
+return this._fullBox('stsc', 0, 0, this._u32(1), this._u32(1), this._u32(count), this._u32(1));
+}
+_buildStco(offset) {
+return this._fullBox('stco', 0, 0, this._u32(1), this._u32(offset));
+}
+_buildStss(samples) {
+const keys = [];
+for (let i = 0; i < samples.length; i++) if (samples[i].key) keys.push(i + 1);
+if (!keys.length) keys.push(1);
+const parts = [this._u32(keys.length)];
+for (const k of keys) parts.push(this._u32(k));
+return this._fullBox('stss', 0, 0, ...parts);
+}
+_buildMoov(vOffset, aOffset) {
+const vDur = this.vSamples.reduce((a, s) => a + s.dur, 0);
+const aDur = this.aSamples.reduce((a, s) => a + s.dur, 0);
+const vMs = Math.round(vDur * 1000 / this.vTimescale);
+const hasAAC = this.aSamples.length > 0;
+const hasPCM = !hasAAC && !!(this.pcmAudio && this.pcmAudio.sampleCount > 0);
+const aMs = hasAAC ? Math.round(aDur * 1000 / this.aTimescale) : (hasPCM ? Math.round(this.pcmAudio.sampleCount * 1000 / this.pcmAudio.sampleRate) : 0);
+const movieDur = Math.max(1, vMs, aMs);
+const idMat = new Uint8Array([0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,64,0,0,0]);
+const mvhd = this._fullBox('mvhd', 0, 0, this._u32(0), this._u32(0), this._u32(1000), this._u32(movieDur), this._u32(0x00010000), this._u16(0x0100), new Uint8Array(10), idMat, new Uint8Array(24), this._u32((hasAAC || hasPCM) ? 3 : 2));
+const dinf = this._box('dinf', this._fullBox('dref', 0, 0, this._u32(1), this._fullBox('url ', 0, 1)));
+const vTkhd = this._fullBox('tkhd', 0, 3, this._u32(0), this._u32(0), this._u32(1), this._u32(0), this._u32(vMs), new Uint8Array(8), this._u16(0), this._u16(0), this._u16(0), this._u16(0), idMat, this._u32(this.width << 16), this._u32(this.height << 16));
+const vMdhd = this._fullBox('mdhd', 0, 0, this._u32(0), this._u32(0), this._u32(this.vTimescale), this._u32(vDur), this._u16(0x55c4), this._u16(0));
+const vHdlr = this._fullBox('hdlr', 0, 0, this._u32(0), this._str('vide'), new Uint8Array(12), this._str('VideoHandler\0'));
+const vmhd = this._fullBox('vmhd', 0, 1, new Uint8Array(8));
+const avc1 = this._box('avc1', new Uint8Array(6), this._u16(1), new Uint8Array(16), this._u16(this.width), this._u16(this.height), this._u32(0x00480000), this._u32(0x00480000), this._u32(0), this._u16(1), new Uint8Array(32), this._u16(0x0018), this._u16(0xffff), this._box('avcC', this.avcC || new Uint8Array(0)));
+const vStbl = this._box('stbl', this._fullBox('stsd', 0, 0, this._u32(1), avc1), this._buildStts(this.vSamples), this._buildStss(this.vSamples), this._buildStsc(this.vSamples.length), this._buildStsz(this.vSamples), this._buildStco(vOffset));
+const tracks = [this._box('trak', vTkhd, this._box('mdia', vMdhd, vHdlr, this._box('minf', vmhd, dinf, vStbl)))];
+if (hasAAC) {
+const aTkhd = this._fullBox('tkhd', 0, 3, this._u32(0), this._u32(0), this._u32(2), this._u32(0), this._u32(aMs), new Uint8Array(8), this._u16(0), this._u16(0), this._u16(0x0100), this._u16(0), idMat, this._u32(0), this._u32(0));
+const aMdhd = this._fullBox('mdhd', 0, 0, this._u32(0), this._u32(0), this._u32(this.aTimescale), this._u32(aDur), this._u16(0x55c4), this._u16(0));
+const aHdlr = this._fullBox('hdlr', 0, 0, this._u32(0), this._str('soun'), new Uint8Array(12), this._str('SoundHandler\0'));
+const smhd = this._fullBox('smhd', 0, 0, new Uint8Array(4));
+const asc = this.audioConfig || this._defaultAudioSpecificConfig();
+const dsi = new Uint8Array([0x05, asc.length, ...asc]);
+const dcdBody = this._cat([new Uint8Array([0x40, 0x15, 0x00, 0x00, 0x00, 0x00, 0x01, 0xf4, 0x00, 0x00, 0x01, 0xf4, 0x00]), dsi]);
+const dcd = this._cat([new Uint8Array([0x04, dcdBody.length]), dcdBody]);
+const sl = new Uint8Array([0x06, 0x01, 0x02]);
+const esdBody = this._cat([new Uint8Array([0x00, 0x02, 0x00]), dcd, sl]);
+const esds = this._fullBox('esds', 0, 0, new Uint8Array([0x03, esdBody.length]), esdBody);
+const mp4a = this._box('mp4a', new Uint8Array(6), this._u16(1), new Uint8Array(8), this._u16(this.channels), this._u16(16), this._u16(0), this._u16(0), this._u32(this.sampleRate << 16), esds);
+const aStbl = this._box('stbl', this._fullBox('stsd', 0, 0, this._u32(1), mp4a), this._buildStts(this.aSamples), this._buildStsc(this.aSamples.length), this._buildStsz(this.aSamples), this._buildStco(aOffset));
+tracks.push(this._box('trak', aTkhd, this._box('mdia', aMdhd, aHdlr, this._box('minf', smhd, dinf, aStbl))));
+} else if (hasPCM) {
+const p = this.pcmAudio;
+const aTkhd = this._fullBox('tkhd', 0, 3, this._u32(0), this._u32(0), this._u32(2), this._u32(0), this._u32(aMs), new Uint8Array(8), this._u16(0), this._u16(0), this._u16(0x0100), this._u16(0), idMat, this._u32(0), this._u32(0));
+const aMdhd = this._fullBox('mdhd', 0, 0, this._u32(0), this._u32(0), this._u32(p.sampleRate), this._u32(p.sampleCount), this._u16(0x55c4), this._u16(0));
+const aHdlr = this._fullBox('hdlr', 0, 0, this._u32(0), this._str('soun'), new Uint8Array(12), this._str('SoundHandler\0'));
+const smhd = this._fullBox('smhd', 0, 0, new Uint8Array(4));
+const twos = this._box('twos', new Uint8Array(6), this._u16(1), new Uint8Array(8), this._u16(p.channels), this._u16(16), this._u16(0), this._u16(0), this._u32(p.sampleRate << 16));
+const stts = this._fullBox('stts', 0, 0, this._u32(1), this._u32(p.sampleCount), this._u32(1));
+const stsc = this._fullBox('stsc', 0, 0, this._u32(1), this._u32(1), this._u32(p.sampleCount), this._u32(1));
+const stsz = this._fullBox('stsz', 0, 0, this._u32(p.channels * 2), this._u32(p.sampleCount));
+const aStbl = this._box('stbl', this._fullBox('stsd', 0, 0, this._u32(1), twos), stts, stsc, stsz, this._buildStco(aOffset));
+tracks.push(this._box('trak', aTkhd, this._box('mdia', aMdhd, aHdlr, this._box('minf', smhd, dinf, aStbl))));
+}
+return this._box('moov', mvhd, ...tracks);
+}
+finalize() {
+const ftyp = this._box('ftyp', this._str('isom'), this._u32(512), this._str('isom'), this._str('iso2'), this._str('avc1'), this._str('mp41'));
+const vBytes = this._cat(this.vSamples.map(s => s.data));
+const aBytes = this.aSamples.length ? this._cat(this.aSamples.map(s => s.data)) : (this.pcmAudio ? this.pcmAudio.data : new Uint8Array(0));
+const dummyMoov = this._buildMoov(0, 0);
+const mdatDataStart = ftyp.byteLength + dummyMoov.byteLength + 8;
+const moov = this._buildMoov(mdatDataStart, mdatDataStart + vBytes.byteLength);
+const mdat = this._box('mdat', vBytes, aBytes);
+return this._cat([ftyp, moov, mdat]);
+}
+}
+function pickMP4MediaRecorderFormat(withAudio) {
 if (typeof MediaRecorder === 'undefined') return null;
 const candidates = withAudio ? [
-{ mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4',  label: 'MP4 (H.264 + AAC)' },
-{ mime: 'video/mp4;codecs=avc1,mp4a.40.2',        ext: 'mp4',  label: 'MP4 (H.264 + AAC)' },
-{ mime: 'video/mp4;codecs=avc1.42E01E',           ext: 'mp4',  label: 'MP4 (H.264)' },
-{ mime: 'video/mp4',                              ext: 'mp4',  label: 'MP4' },
-{ mime: 'video/webm;codecs=vp9,opus',             ext: 'webm', label: 'WebM (VP9 + Opus)' },
-{ mime: 'video/webm;codecs=vp8,opus',             ext: 'webm', label: 'WebM (VP8 + Opus)' },
-{ mime: 'video/webm;codecs=vp9',                  ext: 'webm', label: 'WebM (VP9)' },
-{ mime: 'video/webm;codecs=vp8',                  ext: 'webm', label: 'WebM (VP8)' },
-{ mime: 'video/webm',                             ext: 'webm', label: 'WebM' }
+{ mime: 'video/mp4;codecs=avc1.4d002a,mp4a.40.2', ext: 'mp4', label: 'MP4 (H.264 + AAC)' },
+{ mime: 'video/mp4;codecs=avc1.640028,mp4a.40.2', ext: 'mp4', label: 'MP4 (H.264 + AAC)' },
+{ mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4', label: 'MP4 (H.264 + AAC)' },
+{ mime: 'video/mp4;codecs=avc1,mp4a.40.2',        ext: 'mp4', label: 'MP4 (H.264 + AAC)' },
+{ mime: 'video/mp4;codecs=h264,aac',              ext: 'mp4', label: 'MP4 (H.264 + AAC)' }
 ] : [
-{ mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4',  label: 'MP4 (H.264)' },
-{ mime: 'video/mp4;codecs=avc1',        ext: 'mp4',  label: 'MP4 (H.264)' },
-{ mime: 'video/mp4',                    ext: 'mp4',  label: 'MP4' },
-{ mime: 'video/webm;codecs=vp9',        ext: 'webm', label: 'WebM (VP9)' },
-{ mime: 'video/webm;codecs=vp8',        ext: 'webm', label: 'WebM (VP8)' },
-{ mime: 'video/webm',                   ext: 'webm', label: 'WebM' }
+{ mime: 'video/mp4;codecs=avc1.4d002a', ext: 'mp4', label: 'MP4 (H.264)' },
+{ mime: 'video/mp4;codecs=avc1.640028', ext: 'mp4', label: 'MP4 (H.264)' },
+{ mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4', label: 'MP4 (H.264)' },
+{ mime: 'video/mp4;codecs=avc1',        ext: 'mp4', label: 'MP4 (H.264)' },
+{ mime: 'video/mp4',                    ext: 'mp4', label: 'MP4' }
 ];
 for (const c of candidates) {
 try {
-if (MediaRecorder.isTypeSupported(c.mime)) return c;
+if (typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(c.mime)) return c;
 } catch (e) {}
 }
-return { mime: '', ext: 'webm', label: 'WebM' };
+return null;
+}
+async function pickWebCodecsH264Config(width, height) {
+if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined') return null;
+const codecs = ['avc1.4d002a', 'avc1.640028', 'avc1.42001f', 'avc1.42E01E'];
+for (const codec of codecs) {
+for (const hw of ['prefer-hardware', 'no-preference']) {
+const cfg = { codec, width, height, bitrate: 4500000, framerate: 30, avc: { format: 'avc' }, hardwareAcceleration: hw };
+try {
+const res = await VideoEncoder.isConfigSupported(cfg);
+if (res && res.supported) return cfg;
+} catch (e) {}
+}
+}
+return null;
+}
+async function pickWebCodecsAACConfig() {
+if (typeof AudioEncoder === 'undefined' || typeof AudioData === 'undefined') return null;
+const rates = [48000, 44100];
+for (const sampleRate of rates) {
+for (const extra of [{ aac: { format: 'aac' } }, {}]) {
+const cfg = Object.assign({ codec: 'mp4a.40.2', sampleRate, numberOfChannels: 2, bitrate: 128000 }, extra);
+try {
+const res = await AudioEncoder.isConfigSupported(cfg);
+if (res && res.supported) return cfg;
+} catch (e) {}
+}
+}
+return null;
+}
+async function encodeClipsToMuxer(clips, totalDurSec, aacCfg, muxer) {
+if (!clips || !clips.length) return false;
+const OffCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+if (!OffCtx) return false;
+const sr = aacCfg ? aacCfg.sampleRate : 48000;
+const totalFrames = Math.max(sr, Math.ceil(totalDurSec * sr) + 2048);
+const offCtx = new OffCtx(2, totalFrames, sr);
+let loadedCount = 0;
+for (const clip of clips) {
+try {
+let arrBuf = null;
+if (clip.cacheKey && audioRawCache.has(clip.cacheKey)) {
+arrBuf = audioRawCache.get(clip.cacheKey).slice(0);
+} else if (clip.blobUrl) {
+const resp = await fetch(clip.blobUrl);
+arrBuf = await resp.arrayBuffer();
+}
+if (!arrBuf) continue;
+const decoded = await offCtx.decodeAudioData(arrBuf);
+const src = offCtx.createBufferSource();
+src.buffer = decoded;
+src.connect(offCtx.destination);
+src.start(Math.max(0, (clip.startUs || 0) / 1e6));
+loadedCount++;
+} catch (e) {
+console.warn('Decode clip failed:', e);
+}
+}
+if (!loadedCount) return false;
+const rendered = await offCtx.startRendering();
+const ch0 = rendered.getChannelData(0);
+const ch1 = rendered.numberOfChannels > 1 ? rendered.getChannelData(1) : ch0;
+// Try AAC (mp4a.40.2) first via WebCodecs AudioEncoder
+if (aacCfg && typeof AudioEncoder !== 'undefined' && typeof AudioData !== 'undefined') {
+try {
+const aEnc = new AudioEncoder({
+output: (chunk, meta) => {
+const data = new Uint8Array(chunk.byteLength);
+chunk.copyTo(data);
+const desc = (meta && meta.decoderConfig && meta.decoderConfig.description) ? meta.decoderConfig.description : null;
+muxer.addAudioChunk(data, Math.round(1024 * 1e6 / sr), desc);
+},
+error: (e) => console.warn('AudioEncoder error:', e)
+});
+aEnc.configure(aacCfg);
+const block = 1024;
+for (let offset = 0; offset < rendered.length; offset += block) {
+const n = Math.min(block, rendered.length - offset);
+const planar = new Float32Array(n * 2);
+planar.set(ch0.subarray(offset, offset + n), 0);
+planar.set(ch1.subarray(offset, offset + n), n);
+const ad = new AudioData({
+format: 'f32-planar',
+sampleRate: sr,
+numberOfChannels: 2,
+numberOfFrames: n,
+timestamp: Math.round(offset * 1e6 / sr),
+data: planar
+});
+aEnc.encode(ad);
+ad.close();
+}
+await aEnc.flush();
+aEnc.close();
+} catch (e) {
+console.warn('AAC encode failed, falling back to PCM:', e);
+}
+}
+if (muxer.aSamples.length > 0) return true;
+// Guaranteed pure-JS fallback: 16-bit big-endian PCM ('twos') inside MP4 (works on every browser/OS)
+const pcmBytes = new Uint8Array(rendered.length * 4);
+const dv = new DataView(pcmBytes.buffer);
+for (let i = 0; i < rendered.length; i++) {
+const sL = Math.max(-1, Math.min(1, ch0[i]));
+const sR = Math.max(-1, Math.min(1, ch1[i]));
+dv.setInt16(i * 4,     Math.round(sL * 32767), false);
+dv.setInt16(i * 4 + 2, Math.round(sR * 32767), false);
+}
+muxer.setRawPCM(pcmBytes, rendered.length, sr, 2);
+return true;
 }
 function cleanupExportAudio() {
+if (videoExport.audioProc) {
+try { videoExport.audioProc.onaudioprocess = null; videoExport.audioProc.disconnect(); } catch (e) {}
+videoExport.audioProc = null;
+}
+if (videoExport.silentSink) {
+try { videoExport.silentSink.disconnect(); } catch (e) {}
+videoExport.silentSink = null;
+}
 if (videoExport.keepAliveOsc) {
 try { videoExport.keepAliveOsc.stop(); videoExport.keepAliveOsc.disconnect(); } catch (e) {}
 videoExport.keepAliveOsc = null;
 }
+if (videoExport.audioSources && videoExport.audioSources.length) {
 videoExport.audioSources.forEach(s => { try { s.disconnect(); } catch (e) {} });
 videoExport.audioSources = [];
+}
 if (videoExport.audioCtx) {
 try { videoExport.audioCtx.close(); } catch (e) {}
 videoExport.audioCtx = null;
 }
 videoExport.audioDest = null;
 }
-function stopVideoExport(manualStop) {
+function triggerMP4Download(blob, outW, outH, label, hasAudio) {
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = 'Centrul_Brancusi_3D_' + outW + 'x' + outH + '.mp4';
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(() => URL.revokeObjectURL(url), 10000);
+const audioNote = hasAudio ? 'cu narațiune audio' : 'fără sunet';
+showToast('Video MP4 salvat: ' + label + ' · ' + outW + '×' + outH + ' · 30 fps · ' + audioNote);
+}
+async function stopVideoExport(manualStop) {
 if (!videoExport.active) return;
 videoExport.active = false;
-const wasRecording = videoExport.recorder && videoExport.recorder.state !== 'inactive';
+videoExport.recordingStarted = false;
 if (manualStop && state.playing) setPlaying(false);
+if (videoExport.mode === 'webcodecs') {
+const muxer = videoExport.muxer;
+const vEnc = videoExport.videoEncoder;
+const clips = videoExport.recordedClips ? [...videoExport.recordedClips] : [];
+const aacCfg = videoExport.aacCfg;
+const totalDurSec = Math.max(0.5, (videoExport.videoTimeUs || 0) / 1e6);
+const outW = videoExport.outW;
+const outH = videoExport.outH;
+videoExport.videoEncoder = null;
+videoExport.audioEncoder = null;
+videoExport.recordedClips = [];
+videoExport.aacCfg = null;
+videoExport.muxer = null;
+videoExport.canvas = null;
+videoExport.ctx = null;
+if (videoExport.btn) {
+videoExport.btn.textContent = '⏳ Mixare audio & MP4…';
+}
+try { if (vEnc && vEnc.state === 'configured') await vEnc.flush(); } catch (e) {}
+try { if (vEnc && vEnc.state !== 'closed') vEnc.close(); } catch (e) {}
+if (muxer && muxer.vSamples.length > 0 && clips.length > 0) {
+try {
+await encodeClipsToMuxer(clips, totalDurSec, aacCfg, muxer);
+} catch (e) {
+console.warn('Audio mux error:', e);
+}
+}
+state.voiceEnabled = videoExport.prevVoice;
+state.autoCam = videoExport.prevAutoCam;
+cleanupExportAudio();
+if (videoExport.btn) {
+videoExport.btn.classList.remove('active');
+videoExport.btn.textContent = '🎬 Export video';
+}
+if (muxer && muxer.vSamples.length > 0) {
+const mp4Bytes = muxer.finalize();
+const blob = new Blob([mp4Bytes], { type: 'video/mp4' });
+const hasAAC = muxer.aSamples.length > 0;
+const hasPCM = !!(muxer.pcmAudio && muxer.pcmAudio.sampleCount > 0);
+const hasA = hasAAC || hasPCM;
+const lbl = hasAAC ? 'MP4 (H.264 + AAC)' : (hasPCM ? 'MP4 (H.264 + PCM)' : 'MP4 (H.264)');
+triggerMP4Download(blob, outW, outH, lbl, hasA);
+} else if (manualStop) {
+showToast('Export video anulat.');
+}
+return;
+}
+const wasRecording = videoExport.recorder && videoExport.recorder.state !== 'inactive';
 if (wasRecording) {
 try { videoExport.recorder.stop(); } catch (e) {}
 } else {
@@ -5359,10 +6188,6 @@ if (videoExport.active) {
 stopVideoExport(true);
 return;
 }
-if (typeof MediaRecorder === 'undefined') {
-showToast('Browserul curent nu suportă înregistrarea video (MediaRecorder).');
-return;
-}
 const vw = Math.max(2, window.innerWidth);
 const vh = Math.max(2, window.innerHeight);
 const scale = Math.min(1, 1280 / Math.max(vw, vh));
@@ -5372,19 +6197,89 @@ const capCanvas = document.createElement('canvas');
 capCanvas.width = outW;
 capCanvas.height = outH;
 const capCtx = capCanvas.getContext('2d');
-if (!capCtx || typeof capCanvas.captureStream !== 'function') {
+if (!capCtx) {
 showToast('Exportul video nu este suportat în acest browser.');
 return;
 }
 videoExport.prevVoice = state.voiceEnabled;
 videoExport.prevAutoCam = state.autoCam;
-// Create Web Audio mixer inside user click gesture so narration audio can be captured when playback loads voice
+videoExport.outW = outW;
+videoExport.outH = outH;
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
-let hasAudioTrack = false;
+let actx = null;
 if (AudioCtx) {
 try {
-const actx = new AudioCtx();
+actx = new AudioCtx();
 if (actx.state === 'suspended') await actx.resume();
+} catch (e) { actx = null; }
+}
+// Tier 1: WebCodecs H.264 + offline-mixed AAC -> guaranteed fastStart MP4 with exact voice sync
+const wcCfg = await pickWebCodecsH264Config(outW, outH);
+const aacCfg = await pickWebCodecsAACConfig();
+const mrWithAudio = pickMP4MediaRecorderFormat(true);
+// Use WebCodecs when H.264 + AAC are supported, or when MediaRecorder cannot record MP4+AAC
+if (wcCfg) {
+if (actx) { try { actx.close(); } catch (e) {} actx = null; }
+const sr = aacCfg ? aacCfg.sampleRate : 48000;
+const muxer = new MiniMP4Muxer({ width: outW, height: outH, sampleRate: sr, channels: 2 });
+let vEnc = null;
+try {
+vEnc = new VideoEncoder({
+output: (chunk, meta) => {
+const data = new Uint8Array(chunk.byteLength);
+chunk.copyTo(data);
+const desc = (meta && meta.decoderConfig && meta.decoderConfig.description) ? meta.decoderConfig.description : null;
+muxer.addVideoChunk(data, chunk.duration || 33333, chunk.type === 'key', desc);
+},
+error: (e) => console.warn('VideoEncoder error:', e)
+});
+vEnc.configure(wcCfg);
+} catch (e) { vEnc = null; }
+if (vEnc) {
+videoExport.mode = 'webcodecs';
+videoExport.canvas = capCanvas;
+videoExport.ctx = capCtx;
+videoExport.muxer = muxer;
+videoExport.videoEncoder = vEnc;
+videoExport.audioEncoder = null;
+videoExport.aacCfg = aacCfg;
+videoExport.recordedClips = [];
+videoExport.hasAudioTrack = !!aacCfg;
+videoExport.videoTimeUs = 0;
+videoExport.frameAccum = 0;
+videoExport.frameCount = 0;
+videoExport.recordingStarted = false;
+videoExport.active = true;
+state.voiceEnabled = true;
+state.autoCam = true;
+stopNarration();
+if (videoExport.btn) {
+videoExport.btn.classList.add('active');
+videoExport.btn.textContent = '⏸ Încarcă voce (0%)';
+}
+state.finaleShowRemaining = 0;
+eveningState.autoEvening = false;
+state.activeStage = 0;
+updateStageUI(0);
+setProgressUI(0);
+gEnvelopeStage.traverse(o=>{if(o.name==='Secțiune · Ciuflea')o.visible=false});
+renderer.clippingPlanes=[];
+applyStageCameraTour(0, 0, true);
+state.playing = true;
+playBtn.textContent = '⏳';
+const spokeOk = await speakStage(0);
+if (!videoExport.active) return;
+videoExport.recordingStarted = true;
+if (videoExport.btn) videoExport.btn.textContent = '⏹ Oprește MP4 (0%)';
+const startNote = spokeOk ? (aacCfg ? 'cu narațiune audio AAC' : 'cu narațiune audio PCM') : 'fără sunet';
+showToast('Înregistrare MP4 pornită: H.264 · ' + outW + '×' + outH + ' · 30 fps · ' + startNote);
+return;
+}
+}
+// Tier 2: Native MediaRecorder MP4 ONLY (never WebM)
+let hasAudioTrack = false;
+if (actx) {
+try {
 const dest = actx.createMediaStreamDestination();
 const osc = actx.createOscillator();
 const gain = actx.createGain();
@@ -5397,18 +6292,16 @@ videoExport.audioDest = dest;
 videoExport.keepAliveOsc = osc;
 videoExport.audioSources = [];
 hasAudioTrack = dest.stream.getAudioTracks().length > 0;
-} catch (e) {
-cleanupExportAudio();
-hasAudioTrack = false;
+} catch (e) { cleanupExportAudio(); hasAudioTrack = false; }
 }
-}
-const includeAudio = hasAudioTrack;
-const chosen = pickVideoFormat(includeAudio);
-if (!chosen) {
+const chosen = pickMP4MediaRecorderFormat(hasAudioTrack) || pickMP4MediaRecorderFormat(false);
+if (!chosen || typeof capCanvas.captureStream !== 'function') {
 cleanupExportAudio();
-showToast('Browserul curent nu suportă înregistrarea video.');
+showToast('Browserul curent nu suportă export direct în MP4. Folosește Chrome, Edge sau Safari.');
 return;
 }
+const includeAudio = hasAudioTrack && chosen.mime.includes('mp4a');
+videoExport.mode = 'mediarecorder';
 videoExport.canvas = capCanvas;
 videoExport.ctx = capCtx;
 videoExport.chunks = [];
@@ -5427,23 +6320,18 @@ cleanupExportAudio();
 const combinedStream = new MediaStream(tracks);
 videoExport.stream = combinedStream;
 const recOpts = includeAudio
-? { videoBitsPerSecond: 4500000, audioBitsPerSecond: 128000 }
-: { videoBitsPerSecond: 4500000 };
-if (chosen.mime) recOpts.mimeType = chosen.mime;
+? { videoBitsPerSecond: 4500000, audioBitsPerSecond: 128000, mimeType: chosen.mime }
+: { videoBitsPerSecond: 4500000, mimeType: chosen.mime };
 let recorder;
 try {
 recorder = new MediaRecorder(combinedStream, recOpts);
 } catch (err) {
-try {
-recorder = new MediaRecorder(combinedStream, { videoBitsPerSecond: 4500000 });
-} catch (err2) {
 state.voiceEnabled = videoExport.prevVoice;
 state.autoCam = videoExport.prevAutoCam;
 combinedStream.getTracks().forEach(t => t.stop());
 cleanupExportAudio();
-showToast('Nu s-a putut porni înregistrarea video.');
+showToast('Nu s-a putut porni înregistrarea MP4 în acest browser.');
 return;
-}
 }
 videoExport.recorder = recorder;
 recorder.ondataavailable = (ev) => {
@@ -5458,27 +6346,16 @@ videoExport.btn.classList.remove('active');
 videoExport.btn.textContent = '🎬 Export video';
 }
 if (videoExport.chunks.length) {
-const mimeOut = (videoExport.chosen && videoExport.chosen.mime) ? videoExport.chosen.mime.split(';')[0] : 'video/webm';
-const extOut = (videoExport.chosen && videoExport.chosen.ext) ? videoExport.chosen.ext : 'webm';
-const blob = new Blob(videoExport.chunks, { type: mimeOut });
-const url = URL.createObjectURL(blob);
-const a = document.createElement('a');
-a.href = url;
-a.download = 'Centrul_Brancusi_3D_' + outW + 'x' + outH + '.' + extOut;
-document.body.appendChild(a);
-a.click();
-document.body.removeChild(a);
-setTimeout(() => URL.revokeObjectURL(url), 10000);
-const audioNote = videoExport.hasAudioTrack ? 'cu narațiune audio' : 'fără sunet';
-showToast('Video salvat: ' + chosen.label + ' · ' + outW + '×' + outH + ' · 30 fps · ' + audioNote);
+const blob = new Blob(videoExport.chunks, { type: 'video/mp4' });
+triggerMP4Download(blob, outW, outH, chosen.label, videoExport.hasAudioTrack);
 }
 videoExport.chunks = [];
 videoExport.recorder = null;
 videoExport.canvas = null;
 videoExport.ctx = null;
 };
-// Activate 3D presenter immediately, then let playback load narration for Stage 0 before recording begins
 videoExport.active = true;
+videoExport.recordingStarted = false;
 if (videoExport.btn) {
 videoExport.btn.classList.add('active');
 videoExport.btn.textContent = '⏸ Încarcă voce (0%)';
@@ -5495,11 +6372,12 @@ state.playing = true;
 playBtn.textContent = '⏳';
 const spokeOk = await speakStage(0);
 if (!videoExport.active) return;
+videoExport.recordingStarted = true;
 capCtx.drawImage(renderer.domElement, 0, 0, outW, outH);
 recorder.start(250);
-if (videoExport.btn) videoExport.btn.textContent = '⏹ Oprește (0%)';
-const startNote = spokeOk ? 'cu narațiune audio' : 'fără sunet (TTS indisponibil)';
-showToast('Înregistrare pornită: ' + chosen.label + ' · ' + outW + '×' + outH + ' · 30 fps · ' + startNote);
+if (videoExport.btn) videoExport.btn.textContent = '⏹ Oprește MP4 (0%)';
+const startNote = (spokeOk && includeAudio) ? 'cu narațiune audio' : 'fără sunet';
+showToast('Înregistrare MP4 pornită: ' + chosen.label + ' · ' + outW + '×' + outH + ' · 30 fps · ' + startNote);
 }
 if (videoExport.btn) {
 videoExport.btn.addEventListener('click', startVideoExport);

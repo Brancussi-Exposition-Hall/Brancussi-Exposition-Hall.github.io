@@ -681,6 +681,106 @@ orbit.spherical.copy(orbit.desiredSpherical);
 }
 document.querySelectorAll('.cam-btn').forEach(b => b.classList.toggle('active', b.dataset.cam === key));
 }
+const STAGE_CAM_TOURS = [
+// 0: 01 · Amplasament & Ax
+[
+{ t: 0.00, pos: [-6, 118, 18],     target: [-6, 0, -6] },
+{ t: 0.38, pos: [-34, 62, 56],     target: [-10, 2, 2] },
+{ t: 0.72, pos: [18, 52, 46],      target: [-6, 3, -6] },
+{ t: 1.00, pos: [-46, 38, 48],     target: [-12, 8, -14] }
+],
+// 1: 02 · Soclu & Scări
+[
+{ t: 0.00, pos: [24, 6.5, 34],     target: [4, 1.4, 14] },
+{ t: 0.42, pos: [-18, 5.2, 31],    target: [-23, 1.6, 12] },
+{ t: 0.74, pos: [-35, 4.4, 23],    target: [-26.5, 1.5, 11.5] },
+{ t: 1.00, pos: [-48, 8.5, 14],    target: [-32, 1.8, -6] }
+],
+// 2: 03 · Structură & Ferme
+[
+{ t: 0.00, pos: [-52, 28, 44],     target: [-10, 12, -10] },
+{ t: 0.38, pos: [28, 22, 30],      target: [6, 8.5, 2] },
+{ t: 0.72, pos: [18, 15.5, 16],    target: [2, 8.2, 3.5] },
+{ t: 1.00, pos: [-8, 18.5, 22],    target: [6, 8.8, 3.5] }
+],
+// 3: 04 · Sala Mare & Sala Mică
+[
+{ t: 0.00, pos: [-13.5, 3.15, 4.35], target: [10.0, 2.95, 3.8] },
+{ t: 0.34, pos: [-5.5, 2.95, 4.10],  target: [15.0, 3.30, 6.2] },
+{ t: 0.62, pos: [6.5, 3.05, 4.45],   target: [20.5, 3.00, 2.0] },
+{ t: 0.76, pos: [-16.0, 3.15, 3.4],  target: [-28.5, 3.20, -4.0] },
+{ t: 0.88, pos: [-30.0, 3.10, 1.2],  target: [-32.2, 3.60, -14.5] },
+{ t: 1.00, pos: [-34.0, 3.05, -2.5], target: [-32.3, 3.80, -18.5] }
+],
+// 4: 05 · Piloni Fațetați & Bloc
+[
+{ t: 0.00, pos: [44, 7.5, 32],     target: [24, 6.8, 16] },
+{ t: 0.36, pos: [4, 8.5, 33],      target: [4, 7.8, 15.5] },
+{ t: 0.68, pos: [28, 25, 28],      target: [4, 9.5, 2] },
+{ t: 1.00, pos: [-36, 26, 34],     target: [-16, 20, -14] }
+],
+// 5: 06 · Portal & Bust Brâncuși
+[
+{ t: 0.00, pos: [-34.5, 5.4, 24.0], target: [-23.5, 4.4, 11.2] },
+{ t: 0.42, pos: [-29.5, 3.8, 19.5], target: [-23.5, 3.5, 11.2] },
+{ t: 0.72, pos: [-34.8, 4.3, 17.5], target: [-27.2, 4.5, 10.6] },
+{ t: 1.00, pos: [-32.2, 4.9, 15.6], target: [-27.2, 4.8, 10.6] }
+],
+// 6: 07 · Cele 4 Muze (Sculptură -> Pictură -> Grafică -> Ceramică)
+[
+{ t: 0.00, pos: [-6.75, 5.2, 31.0], target: [-6.75, 5.6, 18.15] },
+{ t: 0.25, pos: [-5.2, 4.8, 25.8],  target: [-6.75, 5.6, 18.15] },
+{ t: 0.48, pos: [17.8, 4.8, 25.8],  target: [16.45, 5.6, 18.15] },
+{ t: 0.70, pos: [39.2, 4.8, 25.8],  target: [40.05, 5.6, 18.15] },
+{ t: 0.82, pos: [-26.0, 9.5, 34.0], target: [-28.0, 5.5, 4.0] },
+{ t: 0.92, pos: [-52.5, 5.8, 3.0],  target: [-41.52, 5.6, -7.5] },
+{ t: 1.00, pos: [-49.5, 5.0, -6.5], target: [-41.52, 5.6, -7.5] }
+],
+// 7: 08 · Esplanadă & Iluminat
+[
+{ t: 0.00, pos: [28, 3.4, 34.5],    target: [2, 3.6, 17.5] },
+{ t: 0.38, pos: [-16, 4.5, 34.0],   target: [-22, 4.5, 13.0] },
+{ t: 0.72, pos: [-44, 16.5, 42.0],  target: [-6, 7.5, 2.0] },
+{ t: 1.00, pos: [-56, 28.0, 52.0],  target: [-4, 9.0, -4.0] }
+]
+];
+const _tourPosVec = new THREE.Vector3();
+const _tourTgtVec = new THREE.Vector3();
+const _tourOffVec = new THREE.Vector3();
+function applyStageCameraTour(stageIdx, u, immediate) {
+const tour = STAGE_CAM_TOURS[stageIdx];
+if (!tour || !tour.length) return;
+if (stageIdx === 3) window.changeShow?.('salamare');
+const uc = Math.max(0, Math.min(1, u));
+let k0 = tour[0], k1 = tour[tour.length - 1];
+for (let i = 0; i < tour.length - 1; i++) {
+if (uc >= tour[i].t && uc <= tour[i + 1].t) {
+k0 = tour[i];
+k1 = tour[i + 1];
+break;
+}
+}
+const span = Math.max(0.0001, k1.t - k0.t);
+const raw = Math.max(0, Math.min(1, (uc - k0.t) / span));
+const s = raw * raw * (3 - 2 * raw);
+_tourPosVec.set(
+k0.pos[0] + (k1.pos[0] - k0.pos[0]) * s,
+k0.pos[1] + (k1.pos[1] - k0.pos[1]) * s,
+k0.pos[2] + (k1.pos[2] - k0.pos[2]) * s
+);
+_tourTgtVec.set(
+k0.target[0] + (k1.target[0] - k0.target[0]) * s,
+k0.target[1] + (k1.target[1] - k0.target[1]) * s,
+k0.target[2] + (k1.target[2] - k0.target[2]) * s
+);
+_tourOffVec.copy(_tourPosVec).sub(_tourTgtVec);
+orbit.desiredTarget.copy(_tourTgtVec);
+orbit.desiredSpherical.setFromVector3(_tourOffVec);
+if (immediate) {
+orbit.target.copy(_tourTgtVec);
+orbit.spherical.copy(orbit.desiredSpherical);
+}
+}
 const domEl = renderer.domElement;
 domEl.addEventListener('pointerdown', (e) => {
 orbit.isDragging = true;
@@ -3883,22 +3983,31 @@ async function speakStage(stageIdx) {
 stopNarration();
 if (!state.voiceEnabled) {
 setVoiceStatus('', 'Voce dezactivată · Mod subtitrare');
-return;
+return false;
 }
 const myToken = ++audioSeqToken;
 state.audioLoading = true;
+if (state.playing && playBtn) playBtn.textContent = '⏳';
+if (videoExport && videoExport.active && videoExport.recorder && videoExport.recorder.state === 'recording') {
+try { videoExport.recorder.pause(); } catch (e) {}
+}
 const voiceLabel = VOICES[state.selectedVoice].label;
-setVoiceStatus('loading', `Se încarcă vocea neurală ${voiceLabel}…`);
+setVoiceStatus('loading', `Se încarcă narațiunea (${stageIdx + 1}/${STAGES.length}) · ${voiceLabel}…`);
 const blobUrl = await fetchGeminiNeuralAudio(stageIdx, state.selectedVoice);
-if (myToken !== audioSeqToken) return;
-state.audioLoading = false;
+if (myToken !== audioSeqToken) return false;
 if (!blobUrl) {
+state.audioLoading = false;
 state.audioPlaying = false;
 state.audioDuration = 0;
+if (state.playing && playBtn) playBtn.textContent = '⏸';
 setVoiceStatus('', 'Subtitrare sincronizată · ⚙ adaugă cheie Gemini TTS');
-return;
+if (videoExport && videoExport.active && videoExport.recorder && videoExport.recorder.state === 'paused') {
+try { videoExport.recorder.resume(); } catch (e) {}
+}
+return false;
 }
 if (stageIdx + 1 < STAGES.length) fetchGeminiNeuralAudio(stageIdx + 1, state.selectedVoice);
+if (stageIdx + 2 < STAGES.length) fetchGeminiNeuralAudio(stageIdx + 2, state.selectedVoice);
 const audio = new Audio(blobUrl);
 currentAudio = audio;
 if (videoExport && videoExport.active && videoExport.audioCtx && videoExport.audioDest) {
@@ -3909,15 +4018,24 @@ srcNode.connect(videoExport.audioCtx.destination);
 videoExport.audioSources.push(srcNode);
 } catch (e) {}
 }
-audio.addEventListener('loadedmetadata', () => {
-if (myToken !== audioSeqToken) return;
-state.audioDuration = audio.duration || STAGES[stageIdx].durationSec;
+await new Promise((resolve) => {
+if (audio.readyState >= 2) { resolve(); return; }
+const done = () => { audio.removeEventListener('canplaythrough', done); audio.removeEventListener('loadeddata', done); audio.removeEventListener('error', done); resolve(); };
+audio.addEventListener('canplaythrough', done);
+audio.addEventListener('loadeddata', done);
+audio.addEventListener('error', done);
+setTimeout(done, 1500);
 });
+if (myToken !== audioSeqToken) return false;
+state.audioDuration = (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : STAGES[stageIdx].durationSec;
 audio.onended = () => {
 if (myToken !== audioSeqToken) return;
 state.audioPlaying = false;
 setVoiceStatus('', `Finalizat · ${voiceLabel}`);
 if (state.playing && stageIdx < STAGES.length - 1) {
+if (videoExport && videoExport.active && videoExport.recorder && videoExport.recorder.state === 'recording') {
+try { videoExport.recorder.pause(); } catch (e) {}
+}
 jumpToStage(stageIdx + 1, true);
 } else if (state.playing) {
 eveningState.autoEvening = true;
@@ -3927,12 +4045,24 @@ state.finaleShowRemaining = 6.0;
 };
 try {
 await audio.play();
-if (myToken !== audioSeqToken) { audio.pause(); return; }
+if (myToken !== audioSeqToken) { audio.pause(); return false; }
+state.audioLoading = false;
 state.audioPlaying = true;
+if (state.playing && playBtn) playBtn.textContent = '⏸';
 setVoiceStatus('speaking', `Narează · ${voiceLabel}`);
+if (videoExport && videoExport.active && videoExport.recorder && videoExport.recorder.state === 'paused') {
+try { videoExport.recorder.resume(); } catch (e) {}
+}
+return true;
 } catch (e) {
+state.audioLoading = false;
 state.audioPlaying = false;
+if (state.playing && playBtn) playBtn.textContent = '⏸';
 setVoiceStatus('', 'Apasă „▶ Pornește cu Voce” pentru audio');
+if (videoExport && videoExport.active && videoExport.recorder && videoExport.recorder.state === 'paused') {
+try { videoExport.recorder.resume(); } catch (e) {}
+}
+return false;
 }
 }
 const sliderEl   = document.getElementById('timeline-slider');
@@ -4866,7 +4996,15 @@ if (!st) return;
 state.activeStage = idx;
 updateStageUI(idx);
 setProgressUI(autoPlay ? st.start : st.end);
-if (state.autoCam) setCameraPreset(st.cam, false);
+if (state.autoCam) {
+if (autoPlay) {
+gEnvelopeStage.traverse(o=>{if(o.name==='Secțiune · Ciuflea')o.visible=false});
+renderer.clippingPlanes=[];
+applyStageCameraTour(idx, 0, false);
+} else {
+setCameraPreset(st.cam, false);
+}
+}
 if (autoPlay) {
 state.playing = true;
 playBtn.textContent = '⏸';
@@ -5078,14 +5216,25 @@ setProgressUI(nextP);
 }
 }
 }
-if (state.autoRotate && !orbit.isDragging) {
+if (state.playing && state.autoCam && !orbit.isDragging && !state.audioLoading) {
+if (state.finaleShowRemaining > 0) {
+orbit.desiredSpherical.theta += dt * 0.14;
+} else {
+const stCam = STAGES[state.activeStage] || STAGES[0];
+const localU = clamp01((state.progress - stCam.start) / Math.max(0.0001, stCam.end - stCam.start));
+applyStageCameraTour(state.activeStage, localU, false);
+}
+} else if (state.autoRotate && !orbit.isDragging && !state.audioLoading) {
 orbit.desiredSpherical.theta += dt * 0.24 * state.autoRotateSpeed;
 }
-const lerpF = 1 - Math.exp(-6.5 * dt);
+const lerpF = 1 - Math.exp(-(state.playing && state.autoCam ? 3.8 : 6.5) * dt);
 orbit.target.lerp(orbit.desiredTarget, lerpF);
 orbit.spherical.radius += (orbit.desiredSpherical.radius - orbit.spherical.radius) * lerpF;
 orbit.spherical.phi    += (orbit.desiredSpherical.phi    - orbit.spherical.phi)    * lerpF;
-orbit.spherical.theta  += (orbit.desiredSpherical.theta  - orbit.spherical.theta)  * lerpF;
+let dTheta = orbit.desiredSpherical.theta - orbit.spherical.theta;
+while (dTheta > Math.PI) dTheta -= Math.PI * 2;
+while (dTheta < -Math.PI) dTheta += Math.PI * 2;
+orbit.spherical.theta  += dTheta * lerpF;
 const camPos = new THREE.Vector3().setFromSpherical(orbit.spherical).add(orbit.target);
 camera.position.copy(camPos);
 camera.lookAt(orbit.target);
@@ -5099,14 +5248,15 @@ const joined=state.viewMode==='complete' && stageLocal(state.progress,4)>=.999;
 for(const [obj,full,trimmed] of structuralVariants)obj.geometry=joined?trimmed:full;
 renderer.render(scene, camera);
 if (videoExport.active) {
-if (videoExport.ctx && videoExport.canvas) {
+const isRecPaused = state.audioLoading || (videoExport.recorder && videoExport.recorder.state === 'paused');
+if (!isRecPaused && videoExport.ctx && videoExport.canvas) {
 videoExport.ctx.drawImage(renderer.domElement, 0, 0, videoExport.canvas.width, videoExport.canvas.height);
 }
 if (videoExport.btn) {
 const pct = Math.round(clamp01(state.progress) * 100);
-videoExport.btn.textContent = '⏹ Oprește (' + pct + '%)';
+videoExport.btn.textContent = isRecPaused ? ('⏸ Încarcă voce (' + pct + '%)') : ('⏹ Oprește (' + pct + '%)');
 }
-if (!state.playing && state.progress >= 0.999 && state.finaleShowRemaining <= 0) {
+if (!state.playing && !state.audioLoading && state.progress >= 0.999 && state.finaleShowRemaining <= 0) {
 stopVideoExport(false);
 }
 }
@@ -5179,22 +5329,25 @@ videoExport.audioCtx = null;
 videoExport.audioDest = null;
 }
 function stopVideoExport(manualStop) {
-if (videoExport.preparing) {
-videoExport.cancelPrep = true;
-videoExport.preparing = false;
+if (!videoExport.active) return;
+videoExport.active = false;
+const wasRecording = videoExport.recorder && videoExport.recorder.state !== 'inactive';
+if (manualStop && state.playing) setPlaying(false);
+if (wasRecording) {
+try { videoExport.recorder.stop(); } catch (e) {}
+} else {
+state.voiceEnabled = videoExport.prevVoice;
+state.autoCam = videoExport.prevAutoCam;
+cleanupExportAudio();
 if (videoExport.btn) {
 videoExport.btn.classList.remove('active');
 videoExport.btn.textContent = '🎬 Export video';
 }
-cleanupExportAudio();
-showToast('Export video anulat.');
-return;
-}
-if (!videoExport.active) return;
-videoExport.active = false;
-if (manualStop && state.playing) setPlaying(false);
-if (videoExport.recorder && videoExport.recorder.state !== 'inactive') {
-try { videoExport.recorder.stop(); } catch (e) {}
+videoExport.chunks = [];
+videoExport.recorder = null;
+videoExport.canvas = null;
+videoExport.ctx = null;
+if (manualStop) showToast('Export video anulat.');
 }
 if (videoExport.stream) {
 videoExport.stream.getTracks().forEach(t => t.stop());
@@ -5202,7 +5355,7 @@ videoExport.stream = null;
 }
 }
 async function startVideoExport() {
-if (videoExport.active || videoExport.preparing) {
+if (videoExport.active) {
 stopVideoExport(true);
 return;
 }
@@ -5223,15 +5376,9 @@ if (!capCtx || typeof capCanvas.captureStream !== 'function') {
 showToast('Exportul video nu este suportat în acest browser.');
 return;
 }
-videoExport.preparing = true;
-videoExport.cancelPrep = false;
 videoExport.prevVoice = state.voiceEnabled;
 videoExport.prevAutoCam = state.autoCam;
-if (videoExport.btn) {
-videoExport.btn.classList.add('active');
-videoExport.btn.textContent = '⏳ Pregătire voce (0/' + STAGES.length + ')…';
-}
-// Create Web Audio mixer inside user click gesture so narration audio can be captured cleanly
+// Create Web Audio mixer inside user click gesture so narration audio can be captured when playback loads voice
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let hasAudioTrack = false;
 if (AudioCtx) {
@@ -5239,7 +5386,6 @@ try {
 const actx = new AudioCtx();
 if (actx.state === 'suspended') await actx.resume();
 const dest = actx.createMediaStreamDestination();
-// Subtle silent keep-alive signal so audio track stays continuous across stage transitions
 const osc = actx.createOscillator();
 const gain = actx.createGain();
 gain.gain.value = 0.00001;
@@ -5256,26 +5402,10 @@ cleanupExportAudio();
 hasAudioTrack = false;
 }
 }
-// Pre-fetch narration audio for all stages so recording runs smoothly without pauses
-let loadedAudioCount = 0;
-for (let i = 0; i < STAGES.length; i++) {
-if (videoExport.cancelPrep) return;
-if (videoExport.btn) {
-videoExport.btn.textContent = '⏳ Pregătire voce (' + (i + 1) + '/' + STAGES.length + ')…';
-}
-const blobUrl = await fetchGeminiNeuralAudio(i, state.selectedVoice);
-if (blobUrl) loadedAudioCount++;
-}
-if (videoExport.cancelPrep) return;
-videoExport.preparing = false;
-const includeAudio = hasAudioTrack && loadedAudioCount > 0;
+const includeAudio = hasAudioTrack;
 const chosen = pickVideoFormat(includeAudio);
 if (!chosen) {
 cleanupExportAudio();
-if (videoExport.btn) {
-videoExport.btn.classList.remove('active');
-videoExport.btn.textContent = '🎬 Export video';
-}
 showToast('Browserul curent nu suportă înregistrarea video.');
 return;
 }
@@ -5284,7 +5414,8 @@ videoExport.ctx = capCtx;
 videoExport.chunks = [];
 videoExport.chosen = chosen;
 videoExport.hasAudioTrack = includeAudio;
-state.voiceEnabled = includeAudio;
+state.voiceEnabled = true;
+state.autoCam = true;
 stopNarration();
 const videoStream = capCanvas.captureStream(30);
 const tracks = [...videoStream.getVideoTracks()];
@@ -5307,12 +5438,9 @@ try {
 recorder = new MediaRecorder(combinedStream, { videoBitsPerSecond: 4500000 });
 } catch (err2) {
 state.voiceEnabled = videoExport.prevVoice;
+state.autoCam = videoExport.prevAutoCam;
 combinedStream.getTracks().forEach(t => t.stop());
 cleanupExportAudio();
-if (videoExport.btn) {
-videoExport.btn.classList.remove('active');
-videoExport.btn.textContent = '🎬 Export video';
-}
 showToast('Nu s-a putut porni înregistrarea video.');
 return;
 }
@@ -5323,6 +5451,7 @@ if (ev.data && ev.data.size > 0) videoExport.chunks.push(ev.data);
 };
 recorder.onstop = () => {
 state.voiceEnabled = videoExport.prevVoice;
+state.autoCam = videoExport.prevAutoCam;
 cleanupExportAudio();
 if (videoExport.btn) {
 videoExport.btn.classList.remove('active');
@@ -5348,18 +5477,28 @@ videoExport.recorder = null;
 videoExport.canvas = null;
 videoExport.ctx = null;
 };
+// Activate 3D presenter immediately, then let playback load narration for Stage 0 before recording begins
 videoExport.active = true;
 if (videoExport.btn) {
 videoExport.btn.classList.add('active');
-videoExport.btn.textContent = '⏹ Oprește (0%)';
+videoExport.btn.textContent = '⏸ Încarcă voce (0%)';
 }
 state.finaleShowRemaining = 0;
 eveningState.autoEvening = false;
+state.activeStage = 0;
+updateStageUI(0);
 setProgressUI(0);
-jumpToStage(0, true);
+gEnvelopeStage.traverse(o=>{if(o.name==='Secțiune · Ciuflea')o.visible=false});
+renderer.clippingPlanes=[];
+applyStageCameraTour(0, 0, true);
+state.playing = true;
+playBtn.textContent = '⏳';
+const spokeOk = await speakStage(0);
+if (!videoExport.active) return;
 capCtx.drawImage(renderer.domElement, 0, 0, outW, outH);
 recorder.start(250);
-const startNote = includeAudio ? 'cu narațiune audio' : 'fără sunet (TTS indisponibil)';
+if (videoExport.btn) videoExport.btn.textContent = '⏹ Oprește (0%)';
+const startNote = spokeOk ? 'cu narațiune audio' : 'fără sunet (TTS indisponibil)';
 showToast('Înregistrare pornită: ' + chosen.label + ' · ' + outW + '×' + outH + ' · 30 fps · ' + startNote);
 }
 if (videoExport.btn) {

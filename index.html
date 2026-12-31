@@ -133,8 +133,82 @@ a.INVALID_PARAMETER=rd();a.UNSUPPORTED_VERSION=sd();a.UNKNOWN_VERSION=td()}za?b(
 "object"===typeof exports&&"object"===typeof module?module.exports=DracoDecoderModule:"function"===typeof define&&define.amd?define([],function(){return DracoDecoderModule}):"object"===typeof exports&&(exports.DracoDecoderModule=DracoDecoderModule);
 </script>
 <style>body{visibility:hidden}</style>
+<style id="brancusi-loader-style">
+#brancusi-loader{visibility:visible!important;position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 42%,#1e2838 0%,#10151f 68%,#090c12 100%);color:#f3ede0;font-family:'Inter',system-ui,-apple-system,sans-serif;opacity:1;transition:opacity .55s ease;pointer-events:all}
+#brancusi-loader.hidden{opacity:0;pointer-events:none}
+.brancusi-col-wrap{position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:104px}
+.brancusi-col-svg{position:relative;width:29px;height:102px;overflow:visible}
+.bc-wire-base{fill:none;stroke:rgba(242,190,107,.32);stroke-width:2.6;stroke-linejoin:miter;stroke-linecap:square}
+.bc-wire-fill{fill:none;stroke:url(#bcFillGrad);stroke-width:4.2;stroke-linejoin:miter;stroke-linecap:square;filter:drop-shadow(0 0 5px rgba(242,190,107,.55))}
+.brancusi-loader-title{font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:600;letter-spacing:.02em;color:#f5ecd8;text-align:center;margin:0}
+.brancusi-loader-sub{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,190,107,.92);margin:0;display:flex;align-items:center;gap:8px}
+#bc-loader-pct{font-variant-numeric:tabular-nums;font-weight:700;color:#fff2cf;min-width:42px;text-align:right}
+</style>
 </head>
 <body>
+<div id="brancusi-loader" role="status" aria-live="polite" aria-label="Se încarcă scena 3D">
+<div class="brancusi-col-wrap">
+<svg class="brancusi-col-svg" viewBox="0 0 60 212" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="bcFillGrad" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#fff4d1"/>
+<stop offset="50%" stop-color="#f2be6b"/>
+<stop offset="100%" stop-color="#d4923a"/>
+</linearGradient>
+<clipPath id="bc-fill-clip">
+<rect id="bc-fill-rect" x="0" y="206" width="60" height="0"/>
+</clipPath>
+</defs>
+<path class="bc-wire-base" d="M 23.5,10.0 L 36.5,10.0 L 44.2,26.0 L 36.5,42.0 L 44.2,58.0 L 36.5,74.0 L 44.2,90.0 L 36.5,106.0 L 44.2,122.0 L 36.5,138.0 L 44.2,154.0 L 36.5,170.0 L 44.2,186.0 L 36.5,202.0 L 23.5,202.0 L 15.8,186.0 L 23.5,170.0 L 15.8,154.0 L 23.5,138.0 L 15.8,122.0 L 23.5,106.0 L 15.8,90.0 L 23.5,74.0 L 15.8,58.0 L 23.5,42.0 L 15.8,26.0 Z M 15.8,26.0 L 44.2,26.0 M 15.8,58.0 L 44.2,58.0 M 23.5,42.0 L 36.5,42.0 M 15.8,90.0 L 44.2,90.0 M 23.5,74.0 L 36.5,74.0 M 15.8,122.0 L 44.2,122.0 M 23.5,106.0 L 36.5,106.0 M 15.8,154.0 L 44.2,154.0 M 23.5,138.0 L 36.5,138.0 M 15.8,186.0 L 44.2,186.0 M 23.5,170.0 L 36.5,170.0"/>
+<path class="bc-wire-fill" clip-path="url(#bc-fill-clip)" d="M 23.5,10.0 L 36.5,10.0 L 44.2,26.0 L 36.5,42.0 L 44.2,58.0 L 36.5,74.0 L 44.2,90.0 L 36.5,106.0 L 44.2,122.0 L 36.5,138.0 L 44.2,154.0 L 36.5,170.0 L 44.2,186.0 L 36.5,202.0 L 23.5,202.0 L 15.8,186.0 L 23.5,170.0 L 15.8,154.0 L 23.5,138.0 L 15.8,122.0 L 23.5,106.0 L 15.8,90.0 L 23.5,74.0 L 15.8,58.0 L 23.5,42.0 L 15.8,26.0 Z M 15.8,26.0 L 44.2,26.0 M 15.8,58.0 L 44.2,58.0 M 23.5,42.0 L 36.5,42.0 M 15.8,90.0 L 44.2,90.0 M 23.5,74.0 L 36.5,74.0 M 15.8,122.0 L 44.2,122.0 M 23.5,106.0 L 36.5,106.0 M 15.8,154.0 L 44.2,154.0 M 23.5,138.0 L 36.5,138.0 M 15.8,186.0 L 44.2,186.0 M 23.5,170.0 L 36.5,170.0"/>
+</svg>
+</div>
+<p class="brancusi-loader-title">Centrul Expozițional „Constantin Brâncuși”</p>
+<p class="brancusi-loader-sub"><span>Se încarcă scena 3D</span><span id="bc-loader-pct">0%</span></p>
+</div>
+<script>
+(function(){
+var pctEl=document.getElementById('bc-loader-pct');
+var fillRect=document.getElementById('bc-fill-rect');
+var loaderEl=document.getElementById('brancusi-loader');
+var cur=0,ready=false,done=false,lastT=performance.now();
+function renderPct(v){
+var p=Math.max(0,Math.min(100,v));
+var h=(p/100)*200;
+if(fillRect){fillRect.setAttribute('y',(206-h).toFixed(2));fillRect.setAttribute('height',h.toFixed(2));}
+if(pctEl){pctEl.textContent=Math.round(p)+'%';}
+}
+function tick(now){
+if(done)return;
+var dt=Math.min(0.08,Math.max(0.004,(now-lastT)/1000));
+lastT=now;
+if(!ready){
+cur+=Math.max(6,(88-cur)*1.15)*dt;
+if(cur>88)cur=88;
+renderPct(cur);
+requestAnimationFrame(tick);
+}else{
+var speed=Math.max(48,(100-cur)*3.8);
+cur=Math.min(100,cur+speed*dt);
+renderPct(cur);
+if(cur>=99.8){
+renderPct(100);
+done=true;
+setTimeout(function(){
+if(loaderEl){loaderEl.classList.add('hidden');setTimeout(function(){loaderEl.remove();},600);}
+},260);
+}else{
+requestAnimationFrame(tick);
+}
+}
+}
+requestAnimationFrame(tick);
+window.__bcLoader={
+set:function(p){if(!ready&&p>cur&&p<=92)cur=p;},
+complete:function(){ready=true;}
+};
+})();
+</script>
 <div id="canvas-container"></div>
 <!-- Single-Row Compact Top Control Bar -->
 <div class="top-chrome">
@@ -275,6 +349,7 @@ Ansamblul de pe bulevardul Ștefan cel Mare și Sfânt nr. 3 este completat de e
 <span class="meta-pill">bd. Ștefan cel Mare și Sfânt 3, Chișinău</span>
 <span class="meta-pill">Sculpt. I. Beldii &amp; N. Vlasova (1986)</span>
 <span class="meta-pill">Sala Mare · Sala Mică · UAP RM</span>
+<button type="button" id="btn-export-video" class="sun-bar-btn" title="Exportă prezentarea 3D ca video HD cu narațiune audio (MP4 H.264 / WebM VP9, 30 fps, 4,5 Mbps)">🎬 Export video</button>
 <button type="button" id="btn-sun-toggle" class="sun-bar-btn" title="Deschide panoul de control al soarelui">☀ Soare · <span id="sun-btn-time">13:30</span></button>
 </div>
 </div>
@@ -3826,6 +3901,14 @@ return;
 if (stageIdx + 1 < STAGES.length) fetchGeminiNeuralAudio(stageIdx + 1, state.selectedVoice);
 const audio = new Audio(blobUrl);
 currentAudio = audio;
+if (videoExport && videoExport.active && videoExport.audioCtx && videoExport.audioDest) {
+try {
+const srcNode = videoExport.audioCtx.createMediaElementSource(audio);
+srcNode.connect(videoExport.audioDest);
+srcNode.connect(videoExport.audioCtx.destination);
+videoExport.audioSources.push(srcNode);
+} catch (e) {}
+}
 audio.addEventListener('loadedmetadata', () => {
 if (myToken !== audioSeqToken) return;
 state.audioDuration = audio.duration || STAGES[stageIdx].durationSec;
@@ -5015,6 +5098,18 @@ brancusiSpot.intensity = ((state.lightMode === 'night') ? 4.2 : 3.4) * pulse;
 const joined=state.viewMode==='complete' && stageLocal(state.progress,4)>=.999;
 for(const [obj,full,trimmed] of structuralVariants)obj.geometry=joined?trimmed:full;
 renderer.render(scene, camera);
+if (videoExport.active) {
+if (videoExport.ctx && videoExport.canvas) {
+videoExport.ctx.drawImage(renderer.domElement, 0, 0, videoExport.canvas.width, videoExport.canvas.height);
+}
+if (videoExport.btn) {
+const pct = Math.round(clamp01(state.progress) * 100);
+videoExport.btn.textContent = '⏹ Oprește (' + pct + '%)';
+}
+if (!state.playing && state.progress >= 0.999 && state.finaleShowRemaining <= 0) {
+stopVideoExport(false);
+}
+}
 }
 const btnNyDecor = document.getElementById('btn-ny-decor');
 if (btnNyDecor) {
@@ -5024,11 +5119,260 @@ btnNyDecor.classList.toggle('active', state.showNewYearDecor);
 updateArchitecture(state.progress);
 });
 }
+const videoExport = {
+active: false,
+preparing: false,
+cancelPrep: false,
+recorder: null,
+stream: null,
+canvas: null,
+ctx: null,
+audioCtx: null,
+audioDest: null,
+keepAliveOsc: null,
+audioSources: [],
+chunks: [],
+chosen: null,
+hasAudioTrack: false,
+prevVoice: true,
+prevAutoCam: true,
+btn: document.getElementById('btn-export-video')
+};
+function pickVideoFormat(withAudio) {
+if (typeof MediaRecorder === 'undefined') return null;
+const candidates = withAudio ? [
+{ mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4',  label: 'MP4 (H.264 + AAC)' },
+{ mime: 'video/mp4;codecs=avc1,mp4a.40.2',        ext: 'mp4',  label: 'MP4 (H.264 + AAC)' },
+{ mime: 'video/mp4;codecs=avc1.42E01E',           ext: 'mp4',  label: 'MP4 (H.264)' },
+{ mime: 'video/mp4',                              ext: 'mp4',  label: 'MP4' },
+{ mime: 'video/webm;codecs=vp9,opus',             ext: 'webm', label: 'WebM (VP9 + Opus)' },
+{ mime: 'video/webm;codecs=vp8,opus',             ext: 'webm', label: 'WebM (VP8 + Opus)' },
+{ mime: 'video/webm;codecs=vp9',                  ext: 'webm', label: 'WebM (VP9)' },
+{ mime: 'video/webm;codecs=vp8',                  ext: 'webm', label: 'WebM (VP8)' },
+{ mime: 'video/webm',                             ext: 'webm', label: 'WebM' }
+] : [
+{ mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4',  label: 'MP4 (H.264)' },
+{ mime: 'video/mp4;codecs=avc1',        ext: 'mp4',  label: 'MP4 (H.264)' },
+{ mime: 'video/mp4',                    ext: 'mp4',  label: 'MP4' },
+{ mime: 'video/webm;codecs=vp9',        ext: 'webm', label: 'WebM (VP9)' },
+{ mime: 'video/webm;codecs=vp8',        ext: 'webm', label: 'WebM (VP8)' },
+{ mime: 'video/webm',                   ext: 'webm', label: 'WebM' }
+];
+for (const c of candidates) {
+try {
+if (MediaRecorder.isTypeSupported(c.mime)) return c;
+} catch (e) {}
+}
+return { mime: '', ext: 'webm', label: 'WebM' };
+}
+function cleanupExportAudio() {
+if (videoExport.keepAliveOsc) {
+try { videoExport.keepAliveOsc.stop(); videoExport.keepAliveOsc.disconnect(); } catch (e) {}
+videoExport.keepAliveOsc = null;
+}
+videoExport.audioSources.forEach(s => { try { s.disconnect(); } catch (e) {} });
+videoExport.audioSources = [];
+if (videoExport.audioCtx) {
+try { videoExport.audioCtx.close(); } catch (e) {}
+videoExport.audioCtx = null;
+}
+videoExport.audioDest = null;
+}
+function stopVideoExport(manualStop) {
+if (videoExport.preparing) {
+videoExport.cancelPrep = true;
+videoExport.preparing = false;
+if (videoExport.btn) {
+videoExport.btn.classList.remove('active');
+videoExport.btn.textContent = '🎬 Export video';
+}
+cleanupExportAudio();
+showToast('Export video anulat.');
+return;
+}
+if (!videoExport.active) return;
+videoExport.active = false;
+if (manualStop && state.playing) setPlaying(false);
+if (videoExport.recorder && videoExport.recorder.state !== 'inactive') {
+try { videoExport.recorder.stop(); } catch (e) {}
+}
+if (videoExport.stream) {
+videoExport.stream.getTracks().forEach(t => t.stop());
+videoExport.stream = null;
+}
+}
+async function startVideoExport() {
+if (videoExport.active || videoExport.preparing) {
+stopVideoExport(true);
+return;
+}
+if (typeof MediaRecorder === 'undefined') {
+showToast('Browserul curent nu suportă înregistrarea video (MediaRecorder).');
+return;
+}
+const vw = Math.max(2, window.innerWidth);
+const vh = Math.max(2, window.innerHeight);
+const scale = Math.min(1, 1280 / Math.max(vw, vh));
+const outW = Math.max(2, Math.round((vw * scale) / 2) * 2);
+const outH = Math.max(2, Math.round((vh * scale) / 2) * 2);
+const capCanvas = document.createElement('canvas');
+capCanvas.width = outW;
+capCanvas.height = outH;
+const capCtx = capCanvas.getContext('2d');
+if (!capCtx || typeof capCanvas.captureStream !== 'function') {
+showToast('Exportul video nu este suportat în acest browser.');
+return;
+}
+videoExport.preparing = true;
+videoExport.cancelPrep = false;
+videoExport.prevVoice = state.voiceEnabled;
+videoExport.prevAutoCam = state.autoCam;
+if (videoExport.btn) {
+videoExport.btn.classList.add('active');
+videoExport.btn.textContent = '⏳ Pregătire voce (0/' + STAGES.length + ')…';
+}
+// Create Web Audio mixer inside user click gesture so narration audio can be captured cleanly
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let hasAudioTrack = false;
+if (AudioCtx) {
+try {
+const actx = new AudioCtx();
+if (actx.state === 'suspended') await actx.resume();
+const dest = actx.createMediaStreamDestination();
+// Subtle silent keep-alive signal so audio track stays continuous across stage transitions
+const osc = actx.createOscillator();
+const gain = actx.createGain();
+gain.gain.value = 0.00001;
+osc.connect(gain);
+gain.connect(dest);
+osc.start();
+videoExport.audioCtx = actx;
+videoExport.audioDest = dest;
+videoExport.keepAliveOsc = osc;
+videoExport.audioSources = [];
+hasAudioTrack = dest.stream.getAudioTracks().length > 0;
+} catch (e) {
+cleanupExportAudio();
+hasAudioTrack = false;
+}
+}
+// Pre-fetch narration audio for all stages so recording runs smoothly without pauses
+let loadedAudioCount = 0;
+for (let i = 0; i < STAGES.length; i++) {
+if (videoExport.cancelPrep) return;
+if (videoExport.btn) {
+videoExport.btn.textContent = '⏳ Pregătire voce (' + (i + 1) + '/' + STAGES.length + ')…';
+}
+const blobUrl = await fetchGeminiNeuralAudio(i, state.selectedVoice);
+if (blobUrl) loadedAudioCount++;
+}
+if (videoExport.cancelPrep) return;
+videoExport.preparing = false;
+const includeAudio = hasAudioTrack && loadedAudioCount > 0;
+const chosen = pickVideoFormat(includeAudio);
+if (!chosen) {
+cleanupExportAudio();
+if (videoExport.btn) {
+videoExport.btn.classList.remove('active');
+videoExport.btn.textContent = '🎬 Export video';
+}
+showToast('Browserul curent nu suportă înregistrarea video.');
+return;
+}
+videoExport.canvas = capCanvas;
+videoExport.ctx = capCtx;
+videoExport.chunks = [];
+videoExport.chosen = chosen;
+videoExport.hasAudioTrack = includeAudio;
+state.voiceEnabled = includeAudio;
+stopNarration();
+const videoStream = capCanvas.captureStream(30);
+const tracks = [...videoStream.getVideoTracks()];
+if (includeAudio && videoExport.audioDest && videoExport.audioDest.stream) {
+videoExport.audioDest.stream.getAudioTracks().forEach(t => tracks.push(t));
+} else {
+cleanupExportAudio();
+}
+const combinedStream = new MediaStream(tracks);
+videoExport.stream = combinedStream;
+const recOpts = includeAudio
+? { videoBitsPerSecond: 4500000, audioBitsPerSecond: 128000 }
+: { videoBitsPerSecond: 4500000 };
+if (chosen.mime) recOpts.mimeType = chosen.mime;
+let recorder;
+try {
+recorder = new MediaRecorder(combinedStream, recOpts);
+} catch (err) {
+try {
+recorder = new MediaRecorder(combinedStream, { videoBitsPerSecond: 4500000 });
+} catch (err2) {
+state.voiceEnabled = videoExport.prevVoice;
+combinedStream.getTracks().forEach(t => t.stop());
+cleanupExportAudio();
+if (videoExport.btn) {
+videoExport.btn.classList.remove('active');
+videoExport.btn.textContent = '🎬 Export video';
+}
+showToast('Nu s-a putut porni înregistrarea video.');
+return;
+}
+}
+videoExport.recorder = recorder;
+recorder.ondataavailable = (ev) => {
+if (ev.data && ev.data.size > 0) videoExport.chunks.push(ev.data);
+};
+recorder.onstop = () => {
+state.voiceEnabled = videoExport.prevVoice;
+cleanupExportAudio();
+if (videoExport.btn) {
+videoExport.btn.classList.remove('active');
+videoExport.btn.textContent = '🎬 Export video';
+}
+if (videoExport.chunks.length) {
+const mimeOut = (videoExport.chosen && videoExport.chosen.mime) ? videoExport.chosen.mime.split(';')[0] : 'video/webm';
+const extOut = (videoExport.chosen && videoExport.chosen.ext) ? videoExport.chosen.ext : 'webm';
+const blob = new Blob(videoExport.chunks, { type: mimeOut });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = 'Centrul_Brancusi_3D_' + outW + 'x' + outH + '.' + extOut;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(() => URL.revokeObjectURL(url), 10000);
+const audioNote = videoExport.hasAudioTrack ? 'cu narațiune audio' : 'fără sunet';
+showToast('Video salvat: ' + chosen.label + ' · ' + outW + '×' + outH + ' · 30 fps · ' + audioNote);
+}
+videoExport.chunks = [];
+videoExport.recorder = null;
+videoExport.canvas = null;
+videoExport.ctx = null;
+};
+videoExport.active = true;
+if (videoExport.btn) {
+videoExport.btn.classList.add('active');
+videoExport.btn.textContent = '⏹ Oprește (0%)';
+}
+state.finaleShowRemaining = 0;
+eveningState.autoEvening = false;
+setProgressUI(0);
+jumpToStage(0, true);
+capCtx.drawImage(renderer.domElement, 0, 0, outW, outH);
+recorder.start(250);
+const startNote = includeAudio ? 'cu narațiune audio' : 'fără sunet (TTS indisponibil)';
+showToast('Înregistrare pornită: ' + chosen.label + ' · ' + outW + '×' + outH + ' · 30 fps · ' + startNote);
+}
+if (videoExport.btn) {
+videoExport.btn.addEventListener('click', startVideoExport);
+}
 setCameraPreset('entrance', true);
 updateStageUI(7);
 setProgressUI(1.0);
 applyLightMode('day');
 requestAnimationFrame(animate);
+requestAnimationFrame(() => {
+if (window.__bcLoader) window.__bcLoader.complete();
+});
 })();
 </script>
 </body>
